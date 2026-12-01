@@ -17,8 +17,8 @@
             class="flex cursor-pointer items-center justify-center rounded-2xl border-2 py-2.5 text-sm font-bold transition-colors"
             [class]="
               form.controls.role.value === role.id
-                ? 'border-primary bg-white text-primary'
-                : 'border-transparent bg-white/50 text-gray-600'
+                ? 'border-primary bg-white text-primary dark:bg-[#121417] dark:text-blue-400'
+                : 'border-transparent bg-white/50 text-gray-600 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/8'
             "
           >
             <input type="radio" class="sr-only" formControlName="role" [value]="role.id" />
@@ -114,7 +114,7 @@
               spellcheck="false"
               [placeholder]="'staff.formDialog.usernamePlaceholder' | translate"
             />
-            <span class="min-w-0 truncate text-sm font-semibold text-gray-500">{{
+            <span class="min-w-0 truncate text-sm font-semibold text-gray-500 dark:text-gray-400">{{
               clinicSuffix()
             }}</span>
           </div>
