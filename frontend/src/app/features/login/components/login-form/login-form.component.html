@@ -58,11 +58,11 @@
 
   <div aria-live="polite">
     @if (pendingActivation()) {
-      <div class="mt-6 rounded-2xl bg-amber-50 p-4">
-        <p class="text-sm font-semibold text-amber-800">
+      <div class="mt-6 rounded-2xl bg-amber-50 p-4 dark:bg-amber-500/15">
+        <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">
           {{ 'login.activationPendingTitle' | translate }}
         </p>
-        <p class="mb-3 mt-1 text-xs font-medium text-amber-700">
+        <p class="mb-3 mt-1 text-xs font-medium text-amber-700 dark:text-amber-300/90">
           {{ 'login.activationPendingHelp' | translate }}
         </p>
         <app-resend-activation
@@ -74,11 +74,15 @@
   </div>
 
   <div class="mt-6 flex items-center gap-3">
+<<<<<<< Updated upstream
     <span class="h-px flex-1 bg-gray-900/10"></span>
+=======
+    <span class="h-px flex-1 bg-gray-900/10 dark:bg-white/10"></span>
+>>>>>>> Stashed changes
     <span class="text-center text-xs font-medium text-gray-500 dark:text-gray-400">
       {{ 'login.notUsingPulso' | translate }}
     </span>
-    <span class="h-px flex-1 bg-gray-900/10"></span>
+    <span class="h-px flex-1 bg-gray-900/10 dark:bg-white/10"></span>
   </div>
 
   <a routerLink="/register" class="btn btn-secondary mt-4 w-full">
