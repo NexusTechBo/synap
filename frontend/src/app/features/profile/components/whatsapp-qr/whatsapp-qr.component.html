@@ -20,7 +20,7 @@
             <span class="h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
             {{ whatsapp.statusLabel() }}
           </span>
-          <p class="text-sm leading-relaxed text-gray-600">
+          <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
             {{ 'profile.whatsapp.connectedDescription' | translate }}
           </p>
           @if (whatsapp.phoneMismatch()) {
@@ -50,7 +50,7 @@
             <span class="h-2 w-2 animate-pulse rounded-full bg-tertiary" aria-hidden="true"></span>
             {{ whatsapp.statusLabel() }}
           </span>
-          <p class="text-sm leading-relaxed text-gray-600">
+          <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
             {{ 'profile.whatsapp.reconnectingDescription' | translate }}
           </p>
         </div>
@@ -58,7 +58,7 @@
       @case ('linking') {
         <div class="flex flex-col items-center gap-4">
           <span
-            class="inline-flex items-center gap-2 rounded-full bg-gray-900/6 px-3 py-1 text-sm font-bold text-gray-600"
+            class="inline-flex items-center gap-2 rounded-full bg-gray-900/6 px-3 py-1 text-sm font-bold text-gray-600 dark:text-gray-300"
           >
             <span class="h-2 w-2 animate-pulse rounded-full bg-gray-400" aria-hidden="true"></span>
             {{ whatsapp.statusLabel() }}
@@ -69,7 +69,7 @@
               <div class="grid grid-cols-2 gap-1 rounded-2xl bg-gray-900/6 p-1">
                 @for (method of methods; track method.value) {
                   <label
-                    class="flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-3 text-sm font-bold text-gray-600 has-checked:bg-white has-checked:text-primary has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-primary"
+                    class="flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-3 text-sm font-bold text-gray-600 dark:text-gray-300 has-checked:bg-white has-checked:text-primary has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-primary"
                   >
                     <input
                       type="radio"
@@ -86,17 +86,17 @@
             </fieldset>
           }
           @if (whatsapp.clinicPhoneNumber(); as clinicPhone) {
-            <p class="w-full rounded-2xl bg-primary/5 px-4 py-2.5 text-sm text-gray-600">
+            <p class="w-full rounded-2xl bg-primary/5 px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300">
               {{
                 (whatsapp.method() === 'code'
                   ? 'profile.whatsapp.pairingCodeFor'
                   : 'profile.whatsapp.clinicPhoneTip'
                 ) | translate
               }}
-              <strong class="whitespace-nowrap text-gray-900">{{ clinicPhone }}</strong>
+              <strong class="whitespace-nowrap text-gray-900 dark:text-gray-100">{{ clinicPhone }}</strong>
             </p>
           }
-          <ol class="w-full list-decimal space-y-1 pl-5 text-sm text-gray-600">
+          <ol class="w-full list-decimal space-y-1 pl-5 text-sm text-gray-600 dark:text-gray-300">
             <li>{{ 'profile.whatsapp.step1' | translate }}</li>
             <li>
               {{ 'profile.whatsapp.step2Prefix' | translate }}
@@ -117,11 +117,11 @@
           @if (whatsapp.method() === 'code') {
             @if (whatsapp.pairingCode(); as code) {
               <div class="flex w-full flex-col items-center gap-3" aria-live="polite">
-                <p class="text-xs font-bold uppercase tracking-wide text-gray-500">
+                <p class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   {{ 'profile.whatsapp.pairingCodeLabel' | translate }}
                 </p>
                 <p
-                  class="w-full select-all rounded-2xl bg-white px-4 py-4 text-center font-mono text-3xl font-bold tracking-widest text-gray-900 shadow-sm sm:text-4xl"
+                  class="w-full select-all rounded-2xl bg-white px-4 py-4 text-center font-mono text-3xl font-bold tracking-widest text-gray-900 dark:text-gray-100 shadow-sm sm:text-4xl"
                 >
                   {{ code }}
                 </p>
@@ -131,7 +131,7 @@
               </div>
             } @else {
               <app-skeleton heightClass="h-16 w-full" />
-              <p role="status" class="text-sm text-gray-500">
+              <p role="status" class="text-sm text-gray-500 dark:text-gray-400">
                 {{ 'profile.whatsapp.generatingPairingCode' | translate }}
               </p>
             }
@@ -145,12 +145,12 @@
             <div class="flex h-64 w-64 flex-col">
               <app-skeleton heightClass="h-64 w-64" />
             </div>
-            <p class="text-sm text-gray-500">{{ 'profile.whatsapp.generatingQr' | translate }}</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'profile.whatsapp.generatingQr' | translate }}</p>
           }
         </div>
       }
       @case ('expired') {
-        <p class="text-center text-sm leading-relaxed text-gray-600">
+        <p class="text-center text-sm leading-relaxed text-gray-600 dark:text-gray-300">
           {{
             (whatsapp.method() === 'code'
               ? 'profile.whatsapp.expiredCodeDescription'

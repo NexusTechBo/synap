@@ -12,13 +12,13 @@
 >
   <app-ui-icon
     name="calendar"
-    class="h-4 w-4 text-gray-500 group-hover:text-gray-700"
+    class="h-4 w-4 text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:text-gray-200"
     [strokeWidth]="2"
   />
   <span class="flex-1" [class.text-gray-400]="!value()">{{ label() }}</span>
   <app-ui-icon
     name="chevronDown"
-    class="h-3.5 w-3.5 text-gray-500 transition-transform"
+    class="h-3.5 w-3.5 text-gray-500 dark:text-gray-400 transition-transform"
     [class.rotate-180]="isOpen()"
     [strokeWidth]="2.2"
   />
@@ -55,7 +55,7 @@
         type="button"
         (click)="pick(today())"
         [disabled]="outOfBounds(today())"
-        class="glass-panel rounded-xl px-3 py-1.5 text-xs font-bold text-gray-700 transition-colors hover:bg-white/70 disabled:opacity-50"
+        class="glass-panel rounded-xl px-3 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors hover:bg-white/70 dark:bg-white/8 disabled:opacity-50"
       >
         {{ 'datePicker.today' | translate }}
       </button>

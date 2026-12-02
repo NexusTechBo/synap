@@ -2,10 +2,10 @@
 <div class="glass-panel w-full max-w-sm rounded-3xl p-6 sm:p-8">
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="mb-6">
-      <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">
+      <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">
         {{ 'login.title' | translate }}
       </h1>
-      <p class="mt-1 text-sm font-medium text-gray-500">
+      <p class="mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">
         {{ 'login.subtitle' | translate }}
       </p>
     </div>
@@ -75,7 +75,7 @@
 
   <div class="mt-6 flex items-center gap-3">
     <span class="h-px flex-1 bg-gray-900/10"></span>
-    <span class="text-center text-xs font-medium text-gray-500">
+    <span class="text-center text-xs font-medium text-gray-500 dark:text-gray-400">
       {{ 'login.notUsingPulso' | translate }}
     </span>
     <span class="h-px flex-1 bg-gray-900/10"></span>
@@ -84,7 +84,7 @@
   <a routerLink="/register" class="btn btn-secondary mt-4 w-full">
     {{ 'login.registerClinic' | translate }}
   </a>
-  <p class="mt-4 text-center text-xs font-medium text-gray-500">
+  <p class="mt-4 text-center text-xs font-medium text-gray-500 dark:text-gray-400">
     {{ 'login.staffDisclaimer' | translate }}
   </p>
 </div>

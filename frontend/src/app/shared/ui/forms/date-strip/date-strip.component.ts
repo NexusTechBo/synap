@@ -24,12 +24,12 @@ function dayChip(date: Date, locale: string) {
 function chipStateClass(selected: boolean, unavailable: boolean): string {
   if (unavailable) {
     return selected
-      ? 'cursor-default bg-gray-300 text-gray-700 ring-2 ring-gray-400'
-      : 'cursor-not-allowed bg-gray-100 text-gray-400';
+      ? 'cursor-default bg-gray-300 text-gray-700 ring-2 ring-gray-400 dark:bg-white/15 dark:text-gray-300 dark:ring-white/25'
+      : 'cursor-not-allowed bg-gray-100 text-gray-400 dark:bg-white/4 dark:text-gray-600';
   }
   return selected
     ? 'cursor-pointer bg-primary text-white shadow-lg shadow-primary/30'
-    : 'cursor-pointer bg-white/50 text-gray-600 hover:bg-white/80';
+    : 'cursor-pointer bg-white/50 text-gray-600 hover:bg-white/80 dark:bg-white/8 dark:text-gray-300 dark:hover:bg-white/14';
 }
 
 @Component({

@@ -14,7 +14,7 @@
             [class]="
               selectedDays().has(day.value)
                 ? 'bg-primary text-white'
-                : 'bg-white/60 text-gray-600 hover:bg-white'
+                : 'bg-white/60 dark:bg-white/8 text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/14'
             "
             [attr.aria-pressed]="selectedDays().has(day.value)"
             (click)="toggleDay(day.value)"

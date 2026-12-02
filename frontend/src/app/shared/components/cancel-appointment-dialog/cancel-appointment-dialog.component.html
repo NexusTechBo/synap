@@ -1,9 +1,9 @@
 <app-dialog-frame [title]="'shared.cancelDialog.title' | translate" (closed)="ref.close()">
-  <p class="text-[15px] leading-relaxed text-gray-600">
+  <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300">
     {{ 'shared.cancelDialog.messagePrefix' | translate }}
-    <span class="font-bold text-gray-900">{{ data.patientName }}</span>
+    <span class="font-bold text-gray-900 dark:text-gray-100">{{ data.patientName }}</span>
     {{ 'shared.cancelDialog.messageConnector' | translate }}
-    <span class="font-bold text-gray-900">{{ data.when }}</span
+    <span class="font-bold text-gray-900 dark:text-gray-100">{{ data.when }}</span
     >{{ 'shared.cancelDialog.messageSuffix' | translate }}
   </p>
 
@@ -16,7 +16,7 @@
         [class]="
           reason() === option
             ? 'bg-primary/10 text-primary ring-primary/40'
-            : 'bg-white/60 text-gray-600 ring-gray-900/10 hover:bg-white hover:text-gray-800'
+            : 'bg-white/60 dark:bg-white/8 text-gray-600 dark:text-gray-300 ring-gray-900/10 dark:ring-white/12 hover:bg-white dark:hover:bg-white/14 hover:text-gray-800 dark:text-gray-100'
         "
         [attr.aria-pressed]="reason() === option"
         (click)="pick(option)"

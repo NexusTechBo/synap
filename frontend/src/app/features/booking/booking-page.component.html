@@ -8,7 +8,7 @@
 <div class="flex flex-col gap-5 lg:flex-row lg:items-start">
   <div class="min-w-0 space-y-5 lg:flex-2">
     <section class="glass-panel rounded-3xl p-6">
-      <h2 class="mb-4 flex items-center gap-2.5 text-lg font-extrabold text-gray-900">
+      <h2 class="mb-4 flex items-center gap-2.5 text-lg font-extrabold text-gray-900 dark:text-gray-100">
         <span
           class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
           >1</span
@@ -17,15 +17,15 @@
       </h2>
 
       @if (booking.selectedPatient(); as patient) {
-        <div class="flex items-center justify-between gap-3 rounded-2xl bg-white/70 px-4 py-3">
+        <div class="flex items-center justify-between gap-3 rounded-2xl bg-white/70 dark:bg-white/8 px-4 py-3">
           <div class="flex min-w-0 items-center gap-3">
             <span
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary/15 text-sm font-bold text-secondary"
               >{{ patient.name | initials }}</span
             >
             <div class="min-w-0">
-              <p class="truncate font-bold text-gray-900">{{ patient.name }}</p>
-              <p class="truncate text-sm text-gray-500">
+              <p class="truncate font-bold text-gray-900 dark:text-gray-100">{{ patient.name }}</p>
+              <p class="truncate text-sm text-gray-500 dark:text-gray-400">
                 {{ patient.email ?? patient.phoneNumber }}
               </p>
             </div>
@@ -66,7 +66,7 @@
           @for (patient of booking.filteredPatients(); track patient.id) {
             <button
               type="button"
-              class="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-white/70"
+              class="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-white/70 dark:bg-white/8"
               (click)="booking.selectPatient(patient)"
             >
               <span
@@ -74,17 +74,17 @@
                 >{{ patient.name | initials }}</span
               >
               <span class="min-w-0">
-                <span class="block truncate text-sm font-bold text-gray-900">{{
+                <span class="block truncate text-sm font-bold text-gray-900 dark:text-gray-100">{{
                   patient.name
                 }}</span>
-                <span class="block truncate text-xs text-gray-500">{{
+                <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{{
                   patient.email ?? patient.phoneNumber
                 }}</span>
               </span>
             </button>
           } @empty {
             @if (!booking.patientsLoading() && !booking.patientsErrorMessage()) {
-              <p class="px-3 py-4 text-sm text-gray-500">
+              <p class="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
                 {{
                   (booking.patientSearch().trim()
                     ? 'booking.patient.emptySearch'
@@ -101,7 +101,7 @@
 
     @if (!booking.ownDataOnly) {
       <section class="glass-panel rounded-3xl p-6">
-        <h2 class="mb-4 flex items-center gap-2.5 text-lg font-extrabold text-gray-900">
+        <h2 class="mb-4 flex items-center gap-2.5 text-lg font-extrabold text-gray-900 dark:text-gray-100">
           <span
             class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
             >2</span
@@ -139,7 +139,7 @@
 
     <section class="glass-panel rounded-3xl p-6">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 class="flex items-center gap-2.5 text-lg font-extrabold text-gray-900">
+        <h2 class="flex items-center gap-2.5 text-lg font-extrabold text-gray-900 dark:text-gray-100">
           <span
             class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
             >{{ booking.ownDataOnly ? 2 : 3 }}</span
@@ -182,37 +182,37 @@
   </div>
 
   <aside class="glass-panel flex w-full flex-col rounded-3xl p-6 lg:w-88 lg:shrink-0 lg:self-start">
-    <h2 class="mb-5 text-xl font-extrabold text-gray-900">
+    <h2 class="mb-5 text-xl font-extrabold text-gray-900 dark:text-gray-100">
       {{ 'booking.summary.title' | translate }}
     </h2>
 
     <dl class="space-y-4 text-sm">
       <div>
-        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500">
+        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
           {{ 'booking.summary.patient' | translate }}
         </dt>
-        <dd class="mt-0.5 font-bold text-gray-900">{{ booking.selectedPatient()?.name ?? '—' }}</dd>
+        <dd class="mt-0.5 font-bold text-gray-900 dark:text-gray-100">{{ booking.selectedPatient()?.name ?? '—' }}</dd>
       </div>
       <div>
-        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500">
+        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
           {{ 'booking.summary.doctor' | translate }}
         </dt>
-        <dd class="mt-0.5 font-bold text-gray-900">{{ booking.selectedDoctor()?.name ?? '—' }}</dd>
+        <dd class="mt-0.5 font-bold text-gray-900 dark:text-gray-100">{{ booking.selectedDoctor()?.name ?? '—' }}</dd>
         @if (booking.selectedDoctor()?.specialtyName; as specialty) {
-          <dd class="text-gray-500">{{ specialty }}</dd>
+          <dd class="text-gray-500 dark:text-gray-400">{{ specialty }}</dd>
         }
       </div>
       <div>
-        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500">
+        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
           {{ 'booking.summary.date' | translate }}
         </dt>
-        <dd class="mt-0.5 font-bold text-gray-900">{{ dateLabel() }}</dd>
+        <dd class="mt-0.5 font-bold text-gray-900 dark:text-gray-100">{{ dateLabel() }}</dd>
       </div>
       <div>
-        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500">
+        <dt class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
           {{ 'booking.summary.time' | translate }}
         </dt>
-        <dd class="mt-0.5 font-bold text-gray-900">
+        <dd class="mt-0.5 font-bold text-gray-900 dark:text-gray-100">
           @if (booking.selectedSlot(); as slot) {
             {{ slot | timeRange }}
           } @else {
