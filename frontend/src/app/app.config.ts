@@ -20,6 +20,7 @@ import { I18nTitleStrategy } from './core/i18n/i18n-title.strategy';
 import { I18nService } from './core/i18n/i18n.service';
 import { LOCALE_ID_PROVIDER } from './core/i18n/locale-id.provider';
 import { SessionPreloadingStrategy } from './core/navigation/session-preloading.strategy';
+import { ThemeService } from './core/theme/theme.service';
 
 registerLocaleData(localeEs);
 registerLocaleData(localePt);
@@ -33,7 +34,10 @@ export const appConfig: ApplicationConfig = {
       withXhr(),
       withInterceptors([apiUrlInterceptor, languageInterceptor, authInterceptor]),
     ),
-    provideAppInitializer(() => inject(I18nService).init()),
+    provideAppInitializer(() => {
+      inject(ThemeService);
+      return inject(I18nService).init();
+    }),
     LOCALE_ID_PROVIDER,
     {
       provide: DEFAULT_DIALOG_CONFIG,

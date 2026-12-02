@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #0056b3;
   --color-secondary: #00a3a3;
@@ -7,6 +9,10 @@
   --color-neutral: #f8f9fa;
   --font-sans: 'Inter', sans-serif;
   --font-brand: 'Outfit', 'Inter', sans-serif;
+}
+
+.dark {
+  --color-primary: #1d6ce0;
 }
 
 .cdk-drag-preview {
@@ -20,6 +26,10 @@
   border: 2px dashed #d1d5db;
   background: transparent;
   opacity: 0.4;
+}
+
+.dark .cdk-drag-placeholder {
+  border-color: rgb(255 255 255 / 18%);
 }
 
 .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
@@ -49,6 +59,17 @@
   pointer-events: none;
 }
 
+.dark .glass-panel {
+  border: 1px solid rgb(255 255 255 / 9%);
+  box-shadow:
+    0 16px 36px -12px rgb(0 0 0 / 60%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+.dark .glass-panel::before {
+  background: rgb(22 24 28 / 78%);
+}
+
 .glass-card {
   background: rgb(255 255 255 / 68%);
   backdrop-filter: blur(16px);
@@ -62,6 +83,14 @@
     box-shadow 0.25s ease;
 }
 
+.dark .glass-card {
+  background: rgb(28 31 37 / 82%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow:
+    0 8px 20px -8px rgb(0 0 0 / 55%),
+    inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
 .glass-card:hover {
   position: relative;
   z-index: 5;
@@ -69,6 +98,12 @@
   box-shadow:
     0 20px 36px -10px rgb(15 23 42 / 18%),
     inset 0 1px 0 rgb(255 255 255 / 70%);
+}
+
+.dark .glass-card:hover {
+  box-shadow:
+    0 20px 36px -10px rgb(0 0 0 / 70%),
+    inset 0 1px 0 rgb(255 255 255 / 12%);
 }
 
 .glass-card.cdk-drag-preview {
@@ -100,9 +135,21 @@ app-board-card:nth-of-type(3n + 3) {
     inset 0 1px 0 rgb(255 255 255 / 75%);
 }
 
+.dark .glass-modal {
+  background: rgb(24 27 32 / 94%);
+  border: 1px solid rgb(255 255 255 / 11%);
+  box-shadow:
+    0 24px 60px -12px rgb(0 0 0 / 75%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+
 .glass-backdrop {
   background: rgb(15 23 42 / 35%);
   backdrop-filter: blur(4px);
+}
+
+.dark .glass-backdrop {
+  background: rgb(0 0 0 / 60%);
 }
 
 @layer components {
@@ -119,15 +166,15 @@ app-board-card:nth-of-type(3n + 3) {
   }
 
   .btn-secondary {
-    @apply border border-white/70 bg-white/50 text-gray-700 shadow-sm backdrop-blur-xl hover:bg-white/75 aria-disabled:hover:bg-white/50;
+    @apply border border-white/70 bg-white/50 text-gray-700 shadow-sm backdrop-blur-xl hover:bg-white/75 aria-disabled:hover:bg-white/50 dark:border-white/10 dark:bg-white/6 dark:text-gray-200 dark:hover:bg-white/12 dark:aria-disabled:hover:bg-white/6;
   }
 
   .btn-danger {
-    @apply bg-red-50 text-red-600 hover:bg-red-100;
+    @apply bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-500/15 dark:text-red-400 dark:hover:bg-red-500/25;
   }
 
   .btn-ghost {
-    @apply text-gray-500 hover:bg-white/60 hover:text-gray-800;
+    @apply text-gray-500 hover:bg-white/60 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/8 dark:hover:text-gray-100;
   }
 
   .btn-sm {
@@ -135,11 +182,11 @@ app-board-card:nth-of-type(3n + 3) {
   }
 
   .btn-icon {
-    @apply inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-white/70 hover:text-gray-800 disabled:opacity-40;
+    @apply inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-white/70 hover:text-gray-800 disabled:opacity-40 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-gray-100;
   }
 
   .field-label {
-    @apply mb-1.5 block text-xs font-bold tracking-wide text-gray-500;
+    @apply mb-1.5 block text-xs font-bold tracking-wide text-gray-500 dark:text-gray-400;
   }
 
   .field-label-row {
@@ -151,16 +198,16 @@ app-board-card:nth-of-type(3n + 3) {
   }
 
   .field-input {
-    @apply w-full rounded-2xl border border-gray-900/10 bg-gray-900/4 px-4 py-2.5 text-sm text-gray-700 shadow-[inset_0_1px_3px_rgba(0,0,0,0.08)] transition-colors focus:ring-2 focus:ring-primary/60 focus:outline-none disabled:opacity-60;
+    @apply w-full rounded-2xl border border-gray-900/10 bg-gray-900/4 px-4 py-2.5 text-sm text-gray-700 shadow-[inset_0_1px_3px_rgba(0,0,0,0.08)] transition-colors focus:ring-2 focus:ring-primary/60 focus:outline-none disabled:opacity-60 dark:border-white/10 dark:bg-black/30 dark:text-gray-100 dark:placeholder:text-gray-500;
   }
 
   .field-input.ng-invalid.ng-touched,
   .ng-invalid.ng-touched > .field-input {
-    @apply border-red-300 focus:ring-red-200;
+    @apply border-red-300 focus:ring-red-200 dark:border-red-500/50 dark:focus:ring-red-500/30;
   }
 
   .field-error {
-    @apply mt-1.5 text-xs font-medium text-red-500;
+    @apply mt-1.5 text-xs font-medium text-red-500 dark:text-red-400;
   }
 
   .data-table {
@@ -168,15 +215,15 @@ app-board-card:nth-of-type(3n + 3) {
   }
 
   .data-table th {
-    @apply sticky top-0 z-1 bg-white px-4 py-3 text-xs font-bold tracking-wide text-gray-500 uppercase first:rounded-l-2xl last:rounded-r-2xl;
+    @apply sticky top-0 z-1 bg-white px-4 py-3 text-xs font-bold tracking-wide text-gray-500 uppercase first:rounded-l-2xl last:rounded-r-2xl dark:bg-[#121417] dark:text-gray-400;
   }
 
   .data-table td {
-    @apply border-b border-gray-900/5 px-4 py-3.5 font-medium text-gray-700;
+    @apply border-b border-gray-900/5 px-4 py-3.5 font-medium text-gray-700 dark:border-white/6 dark:text-gray-200;
   }
 
   .data-table tbody tr {
-    @apply transition-colors hover:bg-white/50;
+    @apply transition-colors hover:bg-white/50 dark:hover:bg-white/4;
   }
 
   .chip {

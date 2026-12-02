@@ -16,28 +16,28 @@
   } @else if (detail.appointment()) {
     @let appt = detail.appointment()!;
     <div class="space-y-3">
-      <div class="flex items-center justify-between rounded-2xl bg-white/60 px-4 py-3">
+      <div class="flex items-center justify-between rounded-2xl bg-white/60 dark:bg-white/8 px-4 py-3">
         <div>
-          <p class="text-[15px] font-bold text-gray-900">{{ detail.dateLabel() }}</p>
-          <p class="text-sm font-medium text-gray-500">{{ appt | timeRange }}</p>
+          <p class="text-[15px] font-bold text-gray-900 dark:text-gray-100">{{ detail.dateLabel() }}</p>
+          <p class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ appt | timeRange }}</p>
         </div>
         <app-status-badge [status]="appt.status" />
       </div>
 
       @if (appt.status === 'CANCELLED') {
-        <div class="flex items-start gap-3 rounded-2xl bg-white/60 px-4 py-3">
+        <div class="flex items-start gap-3 rounded-2xl bg-white/60 dark:bg-white/8 px-4 py-3">
           <span
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-900/6 text-gray-500"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-900/6 text-gray-500 dark:text-gray-400"
           >
             <app-ui-icon name="chat" class="h-5 w-5" />
           </span>
           <div class="min-w-0 pt-0.5">
-            <p class="text-xs font-bold uppercase tracking-wide text-gray-500">
+            <p class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
               {{ 'shared.detailDialog.cancellationReasonLabel' | translate }}
             </p>
             @if (appt.cancellationReason) {
               <p
-                class="mt-0.5 whitespace-pre-line wrap-break-word text-[15px] leading-relaxed text-gray-800"
+                class="mt-0.5 whitespace-pre-line wrap-break-word text-[15px] leading-relaxed text-gray-800 dark:text-gray-100"
               >
                 {{ appt.cancellationReason }}
               </p>
@@ -50,35 +50,35 @@
         </div>
       }
 
-      <div class="flex items-center gap-3 rounded-2xl bg-white/60 px-4 py-3">
+      <div class="flex items-center gap-3 rounded-2xl bg-white/60 dark:bg-white/8 px-4 py-3">
         <span
           class="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/10 text-secondary"
         >
           <app-ui-icon name="user" class="h-5 w-5" />
         </span>
         <div class="min-w-0">
-          <p class="text-xs font-bold uppercase tracking-wide text-gray-500">
+          <p class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
             {{ 'shared.detailDialog.patientLabel' | translate }}
           </p>
-          <p class="truncate text-[15px] font-bold text-gray-900">{{ appt.patientName }}</p>
+          <p class="truncate text-[15px] font-bold text-gray-900 dark:text-gray-100">{{ appt.patientName }}</p>
           @if (appt.patientEmail) {
-            <p class="truncate text-sm text-gray-500">{{ appt.patientEmail }}</p>
+            <p class="truncate text-sm text-gray-500 dark:text-gray-400">{{ appt.patientEmail }}</p>
           }
         </div>
       </div>
 
-      <div class="flex items-center gap-3 rounded-2xl bg-white/60 px-4 py-3">
+      <div class="flex items-center gap-3 rounded-2xl bg-white/60 dark:bg-white/8 px-4 py-3">
         <span
           class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"
         >
           <app-ui-icon name="stethoscope" class="h-5 w-5" />
         </span>
         <div class="min-w-0">
-          <p class="text-xs font-bold uppercase tracking-wide text-gray-500">
+          <p class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
             {{ 'shared.detailDialog.doctorLabel' | translate }}
           </p>
-          <p class="truncate text-[15px] font-bold text-gray-900">{{ appt.doctorName }}</p>
-          <p class="truncate text-sm text-gray-500">
+          <p class="truncate text-[15px] font-bold text-gray-900 dark:text-gray-100">{{ appt.doctorName }}</p>
+          <p class="truncate text-sm text-gray-500 dark:text-gray-400">
             {{ appt.doctorSpecialty | specialtyLabel }} · {{ appt.doctorEmail }}
           </p>
         </div>

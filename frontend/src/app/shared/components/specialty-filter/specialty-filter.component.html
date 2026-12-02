@@ -2,7 +2,7 @@
   type="button"
   class="chip cursor-pointer px-3.5 py-1.5 text-sm transition-colors"
   [class]="
-    selectedId() === null ? 'bg-primary text-white' : 'bg-white/60 text-gray-600 hover:bg-white'
+    selectedId() === null ? 'bg-primary text-white' : 'bg-white/60 text-gray-600 hover:bg-white dark:bg-white/8 dark:text-gray-300 dark:hover:bg-white/14'
   "
   [attr.aria-pressed]="selectedId() === null"
   (click)="select.emit(null)"
@@ -16,7 +16,7 @@
     [class]="
       selectedId() === specialty.id
         ? 'bg-primary text-white'
-        : 'bg-white/60 text-gray-600 hover:bg-white'
+        : 'bg-white/60 text-gray-600 hover:bg-white dark:bg-white/8 dark:text-gray-300 dark:hover:bg-white/14'
     "
     [attr.aria-pressed]="selectedId() === specialty.id"
     (click)="select.emit(specialty.id)"

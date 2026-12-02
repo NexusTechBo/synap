@@ -1,9 +1,9 @@
 <div class="flex items-start justify-between gap-4">
   <div class="min-w-0">
-    <h2 id="doctor-mode-title" class="text-xl font-extrabold text-gray-900">
+    <h2 id="doctor-mode-title" class="text-xl font-extrabold text-gray-900 dark:text-gray-100">
       {{ 'profile.doctorMode.title' | translate }}
     </h2>
-    <p id="doctor-mode-description" class="mt-1 text-sm text-gray-500">
+    <p id="doctor-mode-description" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
       {{ 'profile.doctorMode.description' | translate }}
     </p>
   </div>
@@ -11,7 +11,7 @@
     type="button"
     role="switch"
     class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:opacity-60"
-    [class]="checked() ? 'bg-primary' : 'bg-gray-300'"
+    [class]="checked() ? 'bg-primary' : 'bg-gray-300 dark:bg-white/15'"
     [attr.aria-checked]="checked()"
     aria-labelledby="doctor-mode-title"
     aria-describedby="doctor-mode-description"
@@ -28,11 +28,15 @@
 
 @if (enabled()) {
   <dl class="mt-4 text-sm">
-    <div class="flex justify-between gap-3 rounded-2xl bg-white/50 px-4 py-2.5">
-      <dt class="font-semibold text-gray-500">
+    <div
+      class="flex justify-between gap-3 rounded-2xl bg-white/50 px-4 py-2.5 dark:border dark:border-white/6 dark:bg-white/4"
+    >
+      <dt class="font-semibold text-gray-500 dark:text-gray-400">
         {{ 'profile.doctorMode.specialtyLabel' | translate }}
       </dt>
-      <dd class="font-bold text-gray-800">{{ profile.me()?.specialtyName ?? '—' }}</dd>
+      <dd class="font-bold text-gray-800 dark:text-gray-100">
+        {{ profile.me()?.specialtyName ?? '—' }}
+      </dd>
     </div>
   </dl>
 } @else if (showForm()) {
