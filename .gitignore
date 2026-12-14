@@ -1,3 +1,5 @@
+.env
+.env.*
 !.env.example
 
 .DS_Store
@@ -17,6 +19,7 @@ Thumbs.db
 *.launch
 *.sublime-workspace
 .history/
+.vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
@@ -52,4 +55,3 @@ temp_auto_push.bat
 temp_interactive_push.bat
 
 .claude/settings.local.json
-config.bat
