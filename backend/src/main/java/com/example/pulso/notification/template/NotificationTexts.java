@@ -38,13 +38,18 @@ public class NotificationTexts {
         return end != null ? from + " - " + end.format(DateTimeUtils.TIME) : from;
     }
 
+    String safeText(String value) {
+        if (value == null) return "";
+        return Utils.stripControlChars(value).strip();
+    }
+
     String clinicLabel(String clinicName, Locale locale) {
-        var name = clinicName == null ? null : Utils.stripControlChars(clinicName).strip();
+        var name = safeText(clinicName);
         return StringUtils.hasText(name) ? name : get(locale, CLINIC_FALLBACK);
     }
 
     String whatsappClinicLabel(String clinicName, Locale locale) {
-        return StringUtils.hasText(clinicName) ? clinicName.strip() : get(locale, CLINIC_FALLBACK);
+        return clinicLabel(clinicName, locale);
     }
 
     String roleLabel(ERole role, Locale locale) {
