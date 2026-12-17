@@ -1,36 +1,22 @@
-import {
-  Injectable,
-  computed,
-  inject,
-  linkedSignal,
-  signal,
-} from "@angular/core";
-import { rxResource } from "@angular/core/rxjs-interop";
-import {
-  EMPTY,
-  Observable,
-  catchError,
-  finalize,
-  ignoreElements,
-  map,
-  tap,
-} from "rxjs";
-import { GuestApi } from "../../core/api/guest.api";
-import { GuestSessionService } from "../../core/auth/guest-session.service";
-import { ClinicClockService } from "../../core/clinic/clinic-clock.service";
+import { Injectable, computed, inject, linkedSignal, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { EMPTY, Observable, catchError, finalize, ignoreElements, map, tap } from 'rxjs';
+import { GuestApi } from '../../core/api/guest.api';
+import { GuestSessionService } from '../../core/auth/guest-session.service';
+import { ClinicClockService } from '../../core/clinic/clinic-clock.service';
 import {
   apiErrorMessage,
   isSlotUnavailableError,
   resourceError,
   retryAfterSeconds,
-} from "../../core/http/api-error";
-import { I18nService } from "../../core/i18n/i18n.service";
+} from '../../core/http/api-error';
+import { I18nService } from '../../core/i18n/i18n.service';
 import {
   GuestAppointmentResponse,
   GuestBookingPatient,
   GuestDoctor,
   TimeSlot,
-} from "../../core/models/api.models";
+} from '../../core/models/api.models';
 import {
   addDays,
   formatTime,
@@ -38,10 +24,10 @@ import {
   parseIso,
   toIso,
   toLocalDateTime,
-} from "../../core/utils/calendar.util";
-import { createCooldown } from "../../core/utils/cooldown.util";
-import { DATE_STRIP_DAYS } from "../../shared/ui/forms/date-strip/date-strip.component";
-import { GUEST_BOOKING_STEPS, GuestBookingStep } from "./guest-booking.model";
+} from '../../core/utils/calendar.util';
+import { createCooldown } from '../../core/utils/cooldown.util';
+import { DATE_STRIP_DAYS } from '../../shared/ui/forms/date-strip/date-strip.component';
+import { GUEST_BOOKING_STEPS, GuestBookingStep } from './guest-booking.model';
 
 @Injectable()
 export class GuestBookingService {
@@ -56,12 +42,10 @@ export class GuestBookingService {
     toIso(addDays(parseIso(this.today()), DATE_STRIP_DAYS - 1)),
   );
 
-  private readonly _step = signal<GuestBookingStep>("doctor");
+  private readonly _step = signal<GuestBookingStep>('doctor');
   readonly step = computed<GuestBookingStep>(() => {
     const step = this._step();
-    return (step === "patient" || step === "summary") && !this._selectedSlot()
-      ? "slot"
-      : step;
+    return (step === 'patient' || step === 'summary') && !this._selectedSlot() ? 'slot' : step;
   });
   readonly totalSteps = GUEST_BOOKING_STEPS.length - 1;
 
@@ -75,8 +59,7 @@ export class GuestBookingService {
   readonly selectedDoctor = this._selectedDoctor.asReadonly();
   private readonly _selectedDate = linkedSignal<string, string>({
     source: this.today,
-    computation: (today, previous) =>
-      previous ? notBefore(previous.value, today) : today,
+    computation: (today, previous) => (previous ? notBefore(previous.value, today) : today),
   });
   readonly selectedDate = this._selectedDate.asReadonly();
   private readonly _selectedSlot = linkedSignal<unknown, TimeSlot | null>({
@@ -96,9 +79,7 @@ export class GuestBookingService {
   private readonly _result = signal<GuestAppointmentResponse | null>(null);
   readonly result = this._result.asReadonly();
 
-  private readonly active = computed(() =>
-    this.guestSession.ready() ? true : undefined,
-  );
+  private readonly active = computed(() => (this.guestSession.ready() ? true : undefined));
 
   private readonly clinicResource = rxResource({
     params: () => this.active(),
@@ -112,17 +93,14 @@ export class GuestBookingService {
         .pipe(map((list) => list.sort((a, b) => a.name.localeCompare(b.name)))),
   });
   private readonly doctorsResource = rxResource({
-    params: () =>
-      this.active() && { specialtyId: this._specialtyId() ?? undefined },
+    params: () => this.active() && { specialtyId: this._specialtyId() ?? undefined },
     stream: ({ params }) => this.guestApi.doctors(params.specialtyId),
   });
   readonly doctorsLoading = this.doctorsResource.isLoading;
   private readonly slotsResource = rxResource({
     params: () => {
       const doctorId = this._selectedDoctor()?.id;
-      return this.active() && doctorId
-        ? { doctorId, date: this._selectedDate() }
-        : undefined;
+      return this.active() && doctorId ? { doctorId, date: this._selectedDate() } : undefined;
     },
     stream: ({ params }) => this.loadSlots(params.doctorId, params.date),
   });
@@ -135,12 +113,10 @@ export class GuestBookingService {
         : undefined;
     },
     stream: ({ params }) =>
-      this.guestApi
-        .unavailableDates(params.doctorId, params.from, params.to)
-        .pipe(
-          map((response) => response.unavailableDates),
-          tap((dates) => this.jumpToFirstAvailableDate(dates)),
-        ),
+      this.guestApi.unavailableDates(params.doctorId, params.from, params.to).pipe(
+        map((response) => response.unavailableDates),
+        tap((dates) => this.jumpToFirstAvailableDate(dates)),
+      ),
   });
   private jumpPending = false;
 
@@ -150,20 +126,16 @@ export class GuestBookingService {
   readonly clinicErrorMessage = resourceError(
     this.clinicResource,
     this.i18n,
-    this.i18n.translate("guestBooking.clinicLoadError"),
+    this.i18n.translate('guestBooking.clinicLoadError'),
   );
-  readonly stepNumber = computed(
-    () => GUEST_BOOKING_STEPS.indexOf(this.step()) + 1,
-  );
+  readonly stepNumber = computed(() => GUEST_BOOKING_STEPS.indexOf(this.step()) + 1);
   readonly error = computed(
     () =>
       this._error() ??
       (this.step() !== this._step()
-        ? this.i18n.translate("guestBooking.errors.slotNoLongerValid")
+        ? this.i18n.translate('guestBooking.errors.slotNoLongerValid')
         : null) ??
-      (this.cooldown.active() && this.step() === "summary"
-        ? this._rateLimitMessage()
-        : null),
+      (this.cooldown.active() && this.step() === 'summary' ? this._rateLimitMessage() : null),
   );
   readonly specialties = computed(() =>
     this.specialtiesResource.hasValue() ? this.specialtiesResource.value() : [],
@@ -171,7 +143,7 @@ export class GuestBookingService {
   readonly specialtiesErrorMessage = resourceError(
     this.specialtiesResource,
     this.i18n,
-    this.i18n.translate("errors.loadSpecialties"),
+    this.i18n.translate('errors.loadSpecialties'),
   );
   readonly doctors = computed(() =>
     this.doctorsResource.hasValue() ? this.doctorsResource.value() : [],
@@ -179,7 +151,7 @@ export class GuestBookingService {
   readonly doctorsErrorMessage = resourceError(
     this.doctorsResource,
     this.i18n,
-    this.i18n.translate("errors.loadDoctors"),
+    this.i18n.translate('errors.loadDoctors'),
   );
   readonly slots = computed(() =>
     this.slotsResource.hasValue() ? this.slotsResource.value() : [],
@@ -187,7 +159,7 @@ export class GuestBookingService {
   readonly slotsErrorMessage = resourceError(
     this.slotsResource,
     this.i18n,
-    this.i18n.translate("errors.loadSlots"),
+    this.i18n.translate('errors.loadSlots'),
   );
   private readonly selectedDateHasNoSlots = computed(
     () =>
@@ -224,8 +196,7 @@ export class GuestBookingService {
   selectSpecialty(id: number | null): void {
     this._specialtyId.set(id);
     const doctor = this._selectedDoctor();
-    if (id !== null && doctor && doctor.specialtyId !== id)
-      this._selectedDoctor.set(null);
+    if (id !== null && doctor && doctor.specialtyId !== id) this._selectedDoctor.set(null);
   }
 
   selectDoctor(doctor: GuestDoctor): void {
@@ -235,7 +206,7 @@ export class GuestBookingService {
     if (sameDoctor && this.unavailableDatesResource.hasValue()) {
       this.jumpToFirstAvailableDate(this.unavailableDatesResource.value());
     }
-    this.goTo("slot");
+    this.goTo('slot');
   }
 
   selectDate(iso: string): void {
@@ -244,18 +215,17 @@ export class GuestBookingService {
 
   selectSlot(slot: TimeSlot): void {
     this._selectedSlot.set(slot);
-    this.goTo("patient");
+    this.goTo('patient');
   }
 
   setPatient(patient: GuestBookingPatient): void {
     this._patient.set(patient);
-    this.goTo("summary");
+    this.goTo('summary');
   }
 
   back(): void {
     const index = GUEST_BOOKING_STEPS.indexOf(this.step());
-    if (index > 0 && this.step() !== "done")
-      this.goTo(GUEST_BOOKING_STEPS[index - 1]);
+    if (index > 0 && this.step() !== 'done') this.goTo(GUEST_BOOKING_STEPS[index - 1]);
   }
 
   bookAnother(): void {
@@ -267,21 +237,14 @@ export class GuestBookingService {
     this._selectedDate.set(this.today());
     this._rateLimitMessage.set(null);
     this.cooldown.reset();
-    this.goTo("doctor");
+    this.goTo('doctor');
   }
 
   book(): void {
     const doctor = this._selectedDoctor();
     const slot = this._selectedSlot();
     const patient = this._patient();
-    if (
-      this._submitting() ||
-      this.cooldown.active() ||
-      !doctor ||
-      !slot ||
-      !patient
-    )
-      return;
+    if (this._submitting() || this.cooldown.active() || !doctor || !slot || !patient) return;
 
     const date = this._selectedDate();
     this._submitting.set(true);
@@ -296,11 +259,9 @@ export class GuestBookingService {
       .pipe(
         tap((result) => {
           this._result.set(result);
-          this.goTo("done");
+          this.goTo('done');
         }),
-        catchError((error: unknown) =>
-          this.handleBookingError(error, doctor.id, date, slot),
-        ),
+        catchError((error: unknown) => this.handleBookingError(error, doctor.id, date, slot)),
         finalize(() => this._submitting.set(false)),
       )
       .subscribe();
@@ -315,7 +276,7 @@ export class GuestBookingService {
     const message = apiErrorMessage(
       error,
       this.i18n,
-      this.i18n.translate("guestBooking.errors.bookingFailed"),
+      this.i18n.translate('guestBooking.errors.bookingFailed'),
     );
     const retryAfter = retryAfterSeconds(error);
     if (retryAfter) {
@@ -336,13 +297,13 @@ export class GuestBookingService {
         this.slotsResource.set(slots);
         const stillFree = slots.some((s) => s.startTime === slot.startTime);
         if (!stillFree) this._selectedSlot.set(null);
-        this.goTo(stillFree ? "patient" : "slot", message);
+        this.goTo(stillFree ? 'patient' : 'slot', message);
       }),
       catchError(() => {
         if (stillSelected()) {
           this._selectedSlot.set(null);
           this.slotsResource.reload();
-          this.goTo("slot", message);
+          this.goTo('slot', message);
         }
         return EMPTY;
       }),
