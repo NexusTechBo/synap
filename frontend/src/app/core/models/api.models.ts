@@ -1,27 +1,16 @@
-export type Role = "ADMINISTRATOR" | "DOCTOR" | "ASSISTANT";
+export type Role = 'ADMINISTRATOR' | 'DOCTOR' | 'ASSISTANT';
 
-export type CountryCode = "BO" | "BR";
+export type CountryCode = 'BO' | 'BR';
 
-export type ClinicLanguage = "es" | "en" | "pt-BR";
+export type ClinicLanguage = 'es' | 'en' | 'pt-BR';
 
-export type AppointmentStatus = "PENDING" | "CONFIRMED" | "CANCELLED";
+export type AppointmentStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED';
 
 export type DayOfWeek =
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
+  'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
 
 export type WhatsappSessionStatus =
-  | "IDLE"
-  | "INITIALIZING"
-  | "QR_PENDING"
-  | "PAIRING_PENDING"
-  | "READY"
-  | "DISCONNECTED";
+  'IDLE' | 'INITIALIZING' | 'QR_PENDING' | 'PAIRING_PENDING' | 'READY' | 'DISCONNECTED';
 
 export interface Page<T> {
   content: T[];
@@ -47,7 +36,7 @@ export interface ApiError {
   errors?: { field: string; message: string }[] | null;
 }
 
-export type ActiveAppointmentStatus = Exclude<AppointmentStatus, "CANCELLED">;
+export type ActiveAppointmentStatus = Exclude<AppointmentStatus, 'CANCELLED'>;
 
 export interface PatientActiveAppointmentConflict {
   appointmentId?: number;
@@ -185,10 +174,7 @@ export interface AppointmentSummaryItem {
   patientId: number;
 }
 
-export type AppointmentBoard = Record<
-  AppointmentStatus,
-  AppointmentSummaryItem[]
->;
+export type AppointmentBoard = Record<AppointmentStatus, AppointmentSummaryItem[]>;
 
 export type AppointmentCalendar = Record<string, AppointmentSummaryItem[]>;
 
@@ -346,10 +332,7 @@ export interface ScheduleExceptionRequest {
   cancelAppointments?: boolean;
 }
 
-export interface ScheduleException extends Omit<
-  ScheduleExceptionRequest,
-  "cancelAppointments"
-> {
+export interface ScheduleException extends Omit<ScheduleExceptionRequest, 'cancelAppointments'> {
   id: number;
 }
 
@@ -394,11 +377,9 @@ export interface GuestNewPatientRequest extends GuestPatientRequest {
 }
 
 export type GuestBookingPatient = GuestPatientRequest &
-  Partial<Pick<GuestNewPatientRequest, "document" | "name" | "email">>;
+  Partial<Pick<GuestNewPatientRequest, 'document' | 'name' | 'email'>>;
 
-export interface GuestAppointmentRequest<
-  P extends GuestBookingPatient = GuestBookingPatient,
-> {
+export interface GuestAppointmentRequest<P extends GuestBookingPatient = GuestBookingPatient> {
   doctorId: number;
   startTime: string;
   patient: P;
