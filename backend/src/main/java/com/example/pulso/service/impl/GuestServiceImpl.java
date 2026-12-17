@@ -83,11 +83,13 @@ public class GuestServiceImpl implements GuestService {
     }
 
     private GuestAppointmentResponse book(GuestAppointmentRequest<?> request, Supplier<Long> patientId) {
+        appointmentService.verifyGuestSlotBookable(request.doctorId(), request.startTime());
         var appointment = appointmentService.bookGuestAppointment(
                 new AppointmentRequest(request.doctorId(), patientId.get(), request.startTime())
         );
         return guestMapper.toAppointmentResponse(appointment);
     }
+
 
     private Long resolvePatientId(GuestPatientRequest patient) {
         return patientRepository.findActiveIdByPhoneNumber(Utils.normalizePhoneNumber(patient.phoneNumber(), TenantContext.getCurrentCountry()))

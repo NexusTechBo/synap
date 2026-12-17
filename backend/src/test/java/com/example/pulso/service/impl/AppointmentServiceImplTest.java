@@ -830,13 +830,13 @@ class AppointmentServiceImplTest {
             var ex = assertApiException(
                     () -> service.bookGuestAppointment(request(DOCTOR_ID, FUTURE_START)),
                     BusinessException.class,
-                    MessageKeys.APPOINTMENT_PATIENT_HAS_ACTIVE_GUEST,
-                    "15/11/2026",
-                    "14:30"
+                    MessageKeys.APPOINTMENT_PATIENT_HAS_ACTIVE_GUEST
             );
 
-            assertThat(ex.getDetails()).containsExactly(entry("startTime", existingStart));
+            assertThat(ex.getDetails()).isNull();
+
             verify(appointmentRepository, never()).save(any());
+            
         }
 
         @Test

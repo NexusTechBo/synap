@@ -481,13 +481,13 @@ public class AppointmentServiceImpl implements AppointmentService {
     }
 
     private static BusinessException patientHasActiveConflict(Appointment existing, BookingChannel channel) {
+        if (!channel.exposesAppointmentState)
+            return new BusinessException(channel.conflictMessageKey);
         var startTime = existing.getStartTime();
         var date = startTime.format(DateTimeUtils.SHORT_DATE);
         var time = startTime.format(DateTimeUtils.TIME);
         var details = new LinkedHashMap<String, Object>();
         details.put("startTime", startTime);
-        if (!channel.exposesAppointmentState)
-            return BusinessException.withDetails(details, channel.conflictMessageKey, date, time);
         details.put("appointmentId", existing.getId());
         details.put("status", existing.getStatus());
         return BusinessException.withDetails(
@@ -495,6 +495,7 @@ public class AppointmentServiceImpl implements AppointmentService {
                 channel.conflictMessageKey, date, time, statusChoice(existing.getStatus())
         );
     }
+
 
     private static int statusChoice(AppointmentStatus status) {
         return status == AppointmentStatus.CONFIRMED ? 1 : 0;
@@ -524,4 +525,13 @@ public class AppointmentServiceImpl implements AppointmentService {
             this.exposesAppointmentState = exposesAppointmentState;
         }
     }
+
+    @Override
+    @Transactional
+    public void verifyGuestSlotBookable(Long doctorId, LocalDateTime startTime) {
+        var doctor = personalRepository.findByIdForUpdate(doctorId)
+                .orElseThrow(() -> new ResourceNotFoundException(MessageKeys.PERSONAL_DOCTOR_NOT_FOUND, doctorId));
+        verifySlotBookable(doctor, startTime, null);
+    }
+
 }

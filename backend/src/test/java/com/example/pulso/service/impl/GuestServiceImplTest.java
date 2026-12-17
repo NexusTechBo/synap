@@ -164,7 +164,8 @@ class GuestServiceImplTest {
 
             assertThat(thrown).isInstanceOf(BusinessException.class);
             assertThat(((ApiException) thrown).getMessageKey()).isEqualTo(MessageKeys.GUEST_CANNOT_BOOK);
-            verifyNoInteractions(appointmentService);
+            verify(appointmentService).verifyGuestSlotBookable(DOCTOR_ID, START);
+            verify(appointmentService, never()).bookGuestAppointment(any());
         }
     }
 
@@ -203,8 +204,10 @@ class GuestServiceImplTest {
 
             assertThat(thrown).isInstanceOf(BadRequestException.class);
             assertThat(((ApiException) thrown).getMessageKey()).isEqualTo(MessageKeys.VALIDATION_DOCUMENT_CI_INVALID);
-            verifyNoInteractions(patientService, appointmentService);
-            verify(patientRepository, never()).existsByDocument(any());
+            verifyNoInteractions(patientService);
+            verify(appointmentService).verifyGuestSlotBookable(DOCTOR_ID, START);
+            verify(appointmentService, never()).bookGuestAppointment(any());
+
         }
 
         @Test
@@ -231,7 +234,10 @@ class GuestServiceImplTest {
 
             assertThat(thrown).isInstanceOf(BadRequestException.class);
             assertThat(((ApiException) thrown).getMessageKey()).isEqualTo(MessageKeys.VALIDATION_DOCUMENT_CPF_INVALID);
-            verifyNoInteractions(patientService, appointmentService);
+            verifyNoInteractions(patientService);
+            verify(appointmentService).verifyGuestSlotBookable(DOCTOR_ID, START);
+            verify(appointmentService, never()).bookGuestAppointment(any());
+
         }
 
         @Test
@@ -242,7 +248,10 @@ class GuestServiceImplTest {
 
             assertThat(thrown).isInstanceOf(BusinessException.class);
             assertThat(((ApiException) thrown).getMessageKey()).isEqualTo(MessageKeys.GUEST_CANNOT_BOOK);
-            verifyNoInteractions(patientService, appointmentService);
+            verifyNoInteractions(patientService);
+            verify(appointmentService).verifyGuestSlotBookable(DOCTOR_ID, START);
+            verify(appointmentService, never()).bookGuestAppointment(any());
+
         }
 
         @Test
@@ -252,7 +261,10 @@ class GuestServiceImplTest {
             var thrown = catchThrowable(() -> service.bookAppointmentForNewPatient(request("123456")));
 
             assertThat(((ApiException) thrown).getMessageKey()).isEqualTo(MessageKeys.GUEST_CANNOT_BOOK);
-            verifyNoInteractions(patientService, appointmentService);
+            verifyNoInteractions(patientService);
+            verify(appointmentService).verifyGuestSlotBookable(DOCTOR_ID, START);
+            verify(appointmentService, never()).bookGuestAppointment(any());
+
         }
 
         @Test
@@ -262,7 +274,10 @@ class GuestServiceImplTest {
             var thrown = catchThrowable(() -> service.bookAppointmentForNewPatient(request(null)));
 
             assertThat(((ApiException) thrown).getMessageKey()).isEqualTo(MessageKeys.GUEST_CANNOT_BOOK);
-            verifyNoInteractions(patientService, appointmentService);
+            verifyNoInteractions(patientService);
+            verify(appointmentService).verifyGuestSlotBookable(DOCTOR_ID, START);
+            verify(appointmentService, never()).bookGuestAppointment(any());
+
         }
 
         @Test
