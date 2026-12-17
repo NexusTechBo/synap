@@ -188,14 +188,18 @@ public class AppointmentServiceImpl implements AppointmentService {
         if (appointment.getStatus() == AppointmentStatus.CANCELLED)
             throw new BusinessException(MessageKeys.APPOINTMENT_ALREADY_CANCELLED);
         verifyNotStarted(appointment);
+        var previousStatus = appointment.getStatus();
         var saved = cancel(appointment, request.reason());
-        publishPatientNotification(
-                saved,
-                currentClinicProvider.getCurrentClinic(),
-                AppointmentNotificationType.CANCELLED,
-                AppointmentNotificationEvent.ALL_CHANNELS
-        );
+        if (previousStatus != AppointmentStatus.PENDING) {
+            publishPatientNotification(
+                    saved,
+                    currentClinicProvider.getCurrentClinic(),
+                    AppointmentNotificationType.CANCELLED,
+                    AppointmentNotificationEvent.ALL_CHANNELS
+            );
+        }
         return appointmentMapper.toResponse(saved);
+
     }
 
     @Override
@@ -340,11 +344,15 @@ public class AppointmentServiceImpl implements AppointmentService {
         if (appointments.isEmpty()) return 0;
         var clinic = currentClinicProvider.getCurrentClinic();
         for (Appointment appointment : appointments) {
+            var previousStatus = appointment.getStatus();
             var saved = cancel(appointment, reason);
-            publishPatientNotification(saved, clinic, AppointmentNotificationType.CANCELLED, channels);
+            if (previousStatus != AppointmentStatus.PENDING) {
+                publishPatientNotification(saved, clinic, AppointmentNotificationType.CANCELLED, channels);
+            }
         }
         return appointments.size();
     }
+
 
     private Appointment cancel(Appointment appointment, String reason) {
         var previousStatus = appointment.getStatus();

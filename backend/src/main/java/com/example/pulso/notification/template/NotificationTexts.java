@@ -40,8 +40,12 @@ public class NotificationTexts {
 
     String safeText(String value) {
         if (value == null) return "";
-        return Utils.stripControlChars(value).strip();
+        var singleLine = value.replaceAll("[\\r\\n]+", " ");
+        return Utils.stripControlChars(singleLine)
+                .replaceAll("[*_~]", "")
+                .strip();
     }
+
 
     String clinicLabel(String clinicName, Locale locale) {
         var name = safeText(clinicName);

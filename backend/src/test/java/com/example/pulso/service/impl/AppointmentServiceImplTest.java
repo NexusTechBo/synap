@@ -1245,7 +1245,6 @@ class AppointmentServiceImplTest {
         void shouldAllowCancellingAppointmentStartingExactlyNow() {
             givenExisting(AppointmentStatus.PENDING, NOW);
             givenSaveAssignsId();
-            givenClinic();
 
             service.cancelAppointmentById(APPOINTMENT_ID, new CancelAppointmentRequest("x"), 1L, false);
 
@@ -1277,7 +1276,7 @@ class AppointmentServiceImplTest {
             var from = FUTURE_START;
             var to = FUTURE_START.plusHours(2);
             var doctor = doctor(DOCTOR_ID, ERole.DOCTOR);
-            var first = appointment(1L, doctor, patient(PATIENT_ID, true), from, AppointmentStatus.PENDING);
+            var first = appointment(1L, doctor, patient(PATIENT_ID, true), from, AppointmentStatus.CONFIRMED);
             var second = appointment(
                     2L,
                     doctor,
@@ -1322,7 +1321,7 @@ class AppointmentServiceImplTest {
         @Test
         void shouldCancelUpcomingAppointmentsOfDeactivatedDoctorViaWhatsappOnly() {
             var doctor = doctor(DOCTOR_ID, ERole.DOCTOR);
-            var upcoming = appointment(1L, doctor, patient(PATIENT_ID, true), FUTURE_START, AppointmentStatus.PENDING);
+            var upcoming = appointment(1L, doctor, patient(PATIENT_ID, true), FUTURE_START, AppointmentStatus.CONFIRMED);
             when(appointmentRepository.findByDoctorIdAndStatusInAndStartTimeAfterOrderByIdAsc(
                     DOCTOR_ID,
                     List.of(AppointmentStatus.PENDING, AppointmentStatus.CONFIRMED),
@@ -1348,7 +1347,7 @@ class AppointmentServiceImplTest {
         @Test
         void shouldCancelUpcomingAppointmentsOfDoctorWithGivenReasonOnAllChannels() {
             var doctor = doctor(DOCTOR_ID, ERole.DOCTOR);
-            var upcoming = appointment(1L, doctor, patient(PATIENT_ID, true), FUTURE_START, AppointmentStatus.PENDING);
+            var upcoming = appointment(1L, doctor, patient(PATIENT_ID, true), FUTURE_START, AppointmentStatus.CONFIRMED);
             when(appointmentRepository.findByDoctorIdAndStatusInAndStartTimeAfterOrderByIdAsc(
                     DOCTOR_ID,
                     List.of(AppointmentStatus.PENDING, AppointmentStatus.CONFIRMED),
@@ -1609,7 +1608,7 @@ class AppointmentServiceImplTest {
         @Test
         void shouldResolveDefaultBulkCancellationReasonInClinicLanguage() {
             var doctor = doctor(DOCTOR_ID, ERole.DOCTOR);
-            var appointment = appointment(1L, doctor, patient(PATIENT_ID, true), FUTURE_START, AppointmentStatus.PENDING);
+            var appointment = appointment(1L, doctor, patient(PATIENT_ID, true), FUTURE_START, AppointmentStatus.CONFIRMED);
             when(appointmentRepository.findByDoctorIdAndStatusInAndStartTimeAfterOrderByIdAsc(
                     DOCTOR_ID,
                     List.of(AppointmentStatus.PENDING, AppointmentStatus.CONFIRMED),
