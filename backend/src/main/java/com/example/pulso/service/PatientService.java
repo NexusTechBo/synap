@@ -2,7 +2,7 @@ package com.example.pulso.service;
 
 import com.example.pulso.dto.patient.PatientRequest;
 import com.example.pulso.dto.patient.PatientResponse;
-import com.example.pulso.dto.personal.PersonalResponse;
+import com.example.pulso.dto.personal.PatientDoctorResponse;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,5 +20,6 @@ public interface PatientService {
 
     PatientResponse activatePatientById(Long patientId);
 
-    List<PersonalResponse> getDoctorsOfPatient(Long patientId);
+    List<PatientDoctorResponse> getDoctorsOfPatient(Long patientId);
+
 }

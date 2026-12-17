@@ -3,7 +3,7 @@ package com.example.pulso.service.impl;
 import com.example.pulso.config.tenant.TenantContext;
 import com.example.pulso.dto.patient.PatientRequest;
 import com.example.pulso.dto.patient.PatientResponse;
-import com.example.pulso.dto.personal.PersonalResponse;
+import com.example.pulso.dto.personal.PatientDoctorResponse;
 import com.example.pulso.entity.Patient;
 import com.example.pulso.exception.BusinessException;
 import com.example.pulso.exception.MessageKeys;
@@ -112,10 +112,11 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
-    public List<PersonalResponse> getDoctorsOfPatient(Long patientId) {
+    public List<PatientDoctorResponse> getDoctorsOfPatient(Long patientId) {
         var patient = getPatientDoctorsOrThrowById(patientId);
-        return personalMapper.toResponseList(patient.getDoctors());
+        return personalMapper.toPatientDoctorResponseList(patient.getDoctors());
     }
+
 
     private Patient getPatientOrThrowById(Long patientId) {
         return patientRepository.findById(patientId)
