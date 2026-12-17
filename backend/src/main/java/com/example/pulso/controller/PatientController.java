@@ -68,7 +68,7 @@ public class PatientController {
     }
 
     @DeleteMapping("/{patientId}")
-    @PreAuthorize(RoleExpressions.STAFF)
+    @PreAuthorize(RoleExpressions.ADMINISTRATOR_OR_ASSISTANT)
     @Operation(summary = "DELETE /api/patients/{patientId} — deactivate a patient by id")
     public ResponseEntity<Void> deactivatePatientById(@PathVariable Long patientId) {
         patientService.deactivatePatientById(patientId);
@@ -76,11 +76,12 @@ public class PatientController {
     }
 
     @PatchMapping("/{patientId}/activate")
-    @PreAuthorize(RoleExpressions.STAFF)
+    @PreAuthorize(RoleExpressions.ADMINISTRATOR_OR_ASSISTANT)
     @Operation(summary = "PATCH /api/patients/{patientId}/activate — reactivate a patient by id")
     public ResponseEntity<PatientResponse> activatePatientById(@PathVariable Long patientId) {
         return ResponseEntity.ok(patientService.activatePatientById(patientId));
     }
+
 
     @GetMapping("/{patientId}/doctors")
     @PreAuthorize(RoleExpressions.STAFF)

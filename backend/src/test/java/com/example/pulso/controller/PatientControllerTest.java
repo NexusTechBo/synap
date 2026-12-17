@@ -12,6 +12,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static com.example.pulso.controller.SliceTokens.DOCTOR_TOKEN;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+
 
 import com.example.pulso.config.JacksonConfig;
 import com.example.pulso.config.LocaleConfig;
@@ -191,5 +195,25 @@ class PatientControllerTest {
 
             verify(patientService).updatePatientById(20L, request("1234567890"));
         }
+
+        @Nested
+        class PatientStatusAuthorization {
+            @Test
+            void shouldReturnForbiddenWhenDoctorDeactivatesPatient() throws Exception {
+                mvc.perform(as(DOCTOR_TOKEN, delete("/api/patients/20")))
+                        .andExpect(status().isForbidden());
+
+                verifyNoInteractions(patientService);
+            }
+
+            @Test
+            void shouldReturnForbiddenWhenDoctorActivatesPatient() throws Exception {
+                mvc.perform(as(DOCTOR_TOKEN, patch("/api/patients/20/activate")))
+                        .andExpect(status().isForbidden());
+
+                verifyNoInteractions(patientService);
+            }
+        }
+
     }
 }
