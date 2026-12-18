@@ -11,3 +11,16 @@ logging:
       console: ""
   level:
     org.hibernate.orm.jdbc.bind: TRACE
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+security:
+  public-paths: /api/auth/login, /api/auth/refresh, /api/auth/logout, /api/regions, /api/clinics, /api/clinics/activate, /api/clinics/activation/resend, /api/public/guest/session, /ws/**, /actuator/health, /swagger-ui/**, /v3/api-docs/**
+  system-paths: /ws, /actuator/health, /swagger-ui, /v3/api-docs, /favicon.ico
+
+rate-limit:
+  excluded-paths: [/actuator/**, /swagger-ui/**, /v3/api-docs/**, /ws/**, /favicon.ico]

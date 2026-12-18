@@ -60,13 +60,13 @@ jwt:
     cleanup-cron: ${JWT_REFRESH_CLEANUP_CRON:0 0 3 * * *}
 
 security:
-  public-paths: /api/auth/login, /api/auth/refresh, /api/auth/logout, /api/regions, /api/clinics, /api/clinics/activate, /api/clinics/activation/resend, /api/public/guest/session, /ws/**, /actuator/health, /swagger-ui/**, /v3/api-docs/**
-  system-paths: /ws, /actuator/health, /swagger-ui, /v3/api-docs, /favicon.ico
+  public-paths: /api/auth/login, /api/auth/refresh, /api/auth/logout, /api/regions, /api/clinics, /api/clinics/activate, /api/clinics/activation/resend, /api/public/guest/session, /ws/**, /actuator/health
+  system-paths: /ws, /actuator/health, /favicon.ico
 
 rate-limit:
   enabled: ${RATE_LIMIT_ENABLED:true}
   cache-max-size: ${RATE_LIMIT_CACHE_MAX_SIZE:100000}
-  excluded-paths: [/actuator/**, /swagger-ui/**, /v3/api-docs/**, /ws/**, /favicon.ico]
+  excluded-paths: [/actuator/**, /ws/**, /favicon.ico]
   policies:
     - name: login
       methods: [POST]
@@ -163,3 +163,9 @@ management:
   endpoint:
     health:
       show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
