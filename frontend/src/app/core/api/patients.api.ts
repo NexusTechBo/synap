@@ -2,14 +2,16 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { toHttpParams } from '../http/http-params.util';
-import { Page, Patient, PatientFilters, PatientRequest, Staff } from '../models/api.models';
+import { Page, Patient, PatientDoctor, PatientFilters, PatientRequest } from '../models/api.models';
 
 @Injectable({ providedIn: 'root' })
 export class PatientsApi {
   private readonly http = inject(HttpClient);
 
   list(query: PatientFilters = {}): Observable<Page<Patient>> {
-    return this.http.get<Page<Patient>>('patients', { params: toHttpParams(query) });
+    return this.http.get<Page<Patient>>('patients', {
+      params: toHttpParams(query),
+    });
   }
 
   create(request: PatientRequest): Observable<Patient> {
@@ -28,7 +30,7 @@ export class PatientsApi {
     return this.http.patch<Patient>(`patients/${id}/activate`, null);
   }
 
-  doctors(patientId: number): Observable<Staff[]> {
-    return this.http.get<Staff[]>(`patients/${patientId}/doctors`);
+  doctors(patientId: number): Observable<PatientDoctor[]> {
+    return this.http.get<PatientDoctor[]>(`patients/${patientId}/doctors`);
   }
 }

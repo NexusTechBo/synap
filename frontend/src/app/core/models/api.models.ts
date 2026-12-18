@@ -228,6 +228,14 @@ export interface Staff {
   specialtyName: string | null;
 }
 
+export interface PatientDoctor {
+  id: number;
+  name: string;
+  active: boolean;
+  specialtyId: number | null;
+  specialtyName: string | null;
+}
+
 export interface StaffRegisterRequest {
   name: string;
   email: string;

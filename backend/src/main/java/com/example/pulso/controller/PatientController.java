@@ -2,7 +2,7 @@ package com.example.pulso.controller;
 
 import com.example.pulso.dto.patient.PatientRequest;
 import com.example.pulso.dto.patient.PatientResponse;
-import com.example.pulso.dto.personal.PersonalResponse;
+import com.example.pulso.dto.personal.PatientDoctorResponse;
 import com.example.pulso.security.expression.RoleExpressions;
 import com.example.pulso.service.PatientService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -85,7 +85,8 @@ public class PatientController {
     @GetMapping("/{patientId}/doctors")
     @PreAuthorize(RoleExpressions.STAFF)
     @Operation(summary = "GET /api/patients/{patientId}/doctors — list all doctors assigned to a patient")
-    public ResponseEntity<List<PersonalResponse>> getDoctors(@PathVariable Long patientId) {
+    public ResponseEntity<List<PatientDoctorResponse>> getDoctors(@PathVariable Long patientId) {
         return ResponseEntity.ok(patientService.getDoctorsOfPatient(patientId));
     }
+
 }
