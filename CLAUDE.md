@@ -2,9 +2,7 @@
 
 Este archivo tiene dos partes:
 1. **Contexto del proyecto**: lo específico de este repositorio. Es lo único que hay que reescribir al reutilizar esta configuración en otro proyecto.
-2. **Flujo de trabajo con agentes**: genérico para cualquier proyecto Spring Boot + Angular. Se copia tal cual junto con `.claude/agents/` y `.claude/skills/`.
-
-Los agentes de `.claude/agents/` no tienen detalles del proyecto: leen esta sección para conocer estructura, convenciones y comandos.
+2. **Flujo de trabajo**: genérico para cualquier proyecto Spring Boot + Angular. Se copia tal cual junto con `.claude/skills/`.
 
 ---
 
@@ -42,91 +40,59 @@ Los agentes de `.claude/agents/` no tienen detalles del proyecto: leen esta secc
 
 ---
 
-# Parte 2 — Flujo de trabajo con agentes (reutilizable)
+# Parte 2 — Flujo de trabajo (reutilizable)
 
-Skills (`.claude/skills/`): `java-springboot` (backend) y `angular-developer` (frontend).
+Skills (`.claude/skills/`): `java-springboot` (backend) y `angular-developer` (frontend). Cárgalas con la herramienta Skill antes de escribir código en su área y lee las `references/` relevantes a la tarea; sus reglas son obligatorias.
 
-## Agentes
+## Flujo obligatorio para desarrollo (feature, bug, refactor)
 
-| Agente | Rol | Skill | Edita código |
-|--------|-----|-------|--------------|
-| `backend-developer` | Implementa en Spring Boot 4 / Java 26+ | java-springboot | Sí (`src/main`) |
-| `backend-code-reviewer` | Calidad, design patterns, SOLID, seguridad | java-springboot | No |
-| `backend-tester` | Tests unitarios/slice (JUnit 5, Mockito, WebMvcTest) | java-springboot | Solo tests |
-| `frontend-developer` | Implementa en Angular 22 | angular-developer | Sí |
-| `frontend-code-reviewer` | Calidad, design patterns, SOLID, signals | angular-developer | No |
-| `frontend-tester` | Tests unitarios (Vitest); sin instalar dependencias nuevas | angular-developer | Solo tests |
-| `ui-reviewer` | Revisión visual/UX en navegador (Playwright MCP) | angular-developer | No |
-
-## Flujo de trabajo obligatorio
-
-Cuando el usuario pase una instrucción de desarrollo (feature, bug, refactor), **tú (Claude principal) actúas como orquestador**: no implementas directamente, delegas en los agentes y controlas el ciclo. Los subagentes no pueden invocarse entre sí, así que tú pasas los resultados de uno a otro.
-
-### Paso 0 — Análisis (orquestador)
+### 1. Análisis
 1. Analiza el requerimiento y explora el código relevante.
-2. Determina el alcance: **backend**, **frontend** o **ambos** (full-stack).
-3. Si hay ambigüedades que cambian la implementación, pregunta al usuario antes de lanzar agentes.
-4. Redacta un brief para el developer: objetivo, criterios de aceptación, archivos/áreas implicadas, restricciones y contratos de API.
+2. Determina el alcance: **backend**, **frontend** o **ambos**. En full-stack, define primero el contrato de API (endpoints, DTOs, códigos de error) e implementa el backend antes que el frontend.
+3. Si hay ambigüedades que cambian la implementación, pregunta antes de empezar.
 
-### Flujo Backend
-```
-Análisis → 
-                                    ┌──────────────────────────────────────────────┐
-                                    ▼                                              │
-                    backend-developer → backend-code-reviewer → ──────────CHANGES_REQUESTED
-                                    ▲                │ APPROVED
-                                    │                ▼
-                                    └────FAIL── backend-tester
-                                                     │ PASS + APPROVED
-                                                     ▼
-                                                    FIN
-```
-1. Lanza `backend-developer` con el brief.
-2. Lanza `backend-code-reviewer` con el resumen del developer y los archivos modificados.
-   - `CHANGES_REQUESTED` → vuelve al paso 1 pasando **los hallazgos BLOCKER/MAJOR** al developer.
-   - `APPROVED` → continúa.
-3. Lanza `backend-tester` con el resumen de la implementación.
-   - `FAIL` por bug de producción → vuelve al paso 1 con la tabla de fallas; tras la corrección, **repite el paso 2** (review) antes de volver a testear.
-   - `PASS` → FIN.
+### 2. Implementación
+- **Detecta, no asumas**: revisa features similares del mismo dominio y replica sus convenciones.
+- Ante APIs nuevas, cambiadas o poco habituales, consulta la documentación oficial de la versión instalada (`build.gradle`, `package.json`). Si contradice la skill, gana la documentación.
+- **Backend**: SOLID, inyección por constructor, DTOs como records, `@Transactional` en services (readOnly en consultas), Bean Validation, errores vía el handler global, cambios de esquema en migraciones nuevas (nunca editar una aplicada), aislamiento multitenant.
+- **Frontend**: standalone, `OnPush`, `input()`/`output()`/`model()`, `inject()`, estado con signals (`computed`, `linkedSignal`, `resource`), control flow nativo con `track`, sin `subscribe` sin limpieza, lógica en servicios/stores, estados loading/vacío/error/éxito, responsive y accesible.
+- No agregues dependencias ni subas versiones salvo que el requerimiento lo pida.
 
-### Flujo Frontend
-```
-Análisis →
-                            ┌──────────────────────────────────────────────┐
-                            ▼                                              │
-                     frontend-developer → frontend-code-reviewer ──CHANGES_REQUESTED
-                            ▲                        │ APPROVED
-                            │                        ▼
-                            └────FAIL─────────frontend-tester  (en paralelo)
-                            CHANGE_REQUESTED    ui-reviewer
-                                                     │ PASS + APPROVED
-                                                     ▼
-                                                    FIN
-```
-1. Lanza `frontend-developer` con el brief.
-2. Lanza `frontend-code-reviewer`.
-   - `CHANGES_REQUESTED` → vuelve al paso 1 con los hallazgos.
-   - `APPROVED` → continúa.
-3. Lanza **en paralelo, en un mismo mensaje**, `frontend-tester` y `ui-reviewer`, pasando a ambos las rutas/vistas afectadas que reportó el developer.
-   - Si cualquiera devuelve `FAIL` o `CHANGES_REQUESTED` → **consolida los hallazgos de ambos** en un solo feedback y vuelve al paso 1; luego repite el paso 2 y el 3.
-   - `PASS` + `APPROVED` → FIN.
+### 3. Autorrevisión
+Revisa el `git diff` completo con ojo crítico de code reviewer antes de seguir:
+- SOLID y patrones bien aplicados; sin god classes, duplicación ni lógica en templates/controllers.
+- Seguridad: autorización en endpoints, validación de entrada, sin exponer entidades, sin IDOR entre tenants, sin `innerHTML`/`bypassSecurityTrust*` innecesarios.
+- Persistencia: sin N+1, fetch correcto.
+- TypeScript estricto, sin `any`.
+- Convenciones de la Parte 1 (sin comentarios, sin código muerto).
+- Compila y pasa formato (comandos de la Parte 1).
 
-### Flujo Full-stack (backend + frontend)
-1. Define primero el contrato de API (endpoints, DTOs, códigos de error) en el análisis.
-2. Ejecuta el **flujo backend completo** primero.
-3. Luego el **flujo frontend completo**, usando el contrato ya implementado.
-4. Si el frontend descubre un problema del contrato, vuelve al flujo backend.
+Corrige todo BLOCKER (bug, seguridad, no compila, rompe contrato) y MAJOR (violación clara de buenas prácticas, rendimiento, fuga de memoria) antes de continuar.
 
-### Reglas del ciclo
-- **Límite de iteraciones**: máximo **3 vueltas** developer ↔ reviewer/tester por flujo. Si se supera, detente y presenta al usuario el estado y los hallazgos pendientes para que decida.
-- Al devolver feedback al developer, pasa solo hallazgos **BLOCKER/MAJOR** (los MINOR como sugerencias opcionales) y sé específico (archivo:línea).
-- Reutiliza el contexto: en cada lanzamiento incluye el brief original + lo cambiado en la iteración anterior, ya que cada agente arranca sin memoria.
-- Tareas triviales (typo, cambio de texto, config de una línea) o preguntas/explicaciones no requieren el flujo completo; resuélvelas directamente salvo que el usuario pida el flujo.
+### 4. Tests
+- Escribe tests del código nuevo/modificado siguiendo las convenciones de **Testing** de la Parte 1 y el estilo de los tests existentes: camino feliz, casos borde, entradas inválidas y errores; un comportamiento por test (AAA).
+- Backend: services con Mockito; controllers con `@WebMvcTest` (200/400/401/403/404 y cuerpo); `@DataJpaTest` para queries propias.
+- Frontend: `HttpTestingController` para servicios; `TestBed` + `setInput` para componentes (estados y outputs); guards, interceptores, pipes y stores. Sin dependencias nuevas.
+- Ejecuta **la suite completa** del área afectada. Si un test falla por un bug de producción, corrige el código (no el test) y vuelve al paso 3.
+
+### 5. UI review (si hay cambios de frontend)
+Levanta la app (ver Parte 1) y, con el Playwright MCP, revisa cada vista afectada:
+- Consola sin errores ni warnings NG0xxx; sin requests fallidas inesperadas.
+- Layout correcto en 375×812, 768×1024 y 1440×900.
+- Estados loading/vacío/error/éxito, sin `undefined`/`null`/`[object Object]` en pantalla.
+- Interacción: formularios, diálogos, validaciones, sin dobles envíos.
+- Accesibilidad: teclado (Tab/Enter/Escape), foco visible y atrapado en diálogos, labels y roles.
+- Consistencia visual y textos sin claves i18n sin traducir.
+
+Si encuentras defectos, corrígelos y repite los pasos 3–5.
+
+## Reglas
+- Si tras 3 vueltas de corrección sigue habiendo problemas, detente y presenta al usuario el estado y lo pendiente.
+- Tareas triviales (typo, texto, config de una línea) o preguntas no requieren el flujo completo.
 - No hagas commit ni push salvo que el usuario lo pida.
 
-### Reporte final al usuario
-Al terminar, resume:
+## Reporte final al usuario
 - Qué se implementó y archivos principales modificados.
-- Número de iteraciones y hallazgos relevantes corregidos.
+- Hallazgos relevantes corregidos en la autorrevisión/UI review.
 - Tests creados y resultado de las suites.
-- Resultado del UI review (frontend) y cualquier punto "no verificado" o MINOR pendiente.
+- Resultado del UI review y cualquier punto "no verificado" o MINOR pendiente.
