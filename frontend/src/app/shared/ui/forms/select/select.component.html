@@ -17,14 +17,21 @@
   class="field-input flex cursor-pointer items-center gap-2 text-left font-semibold"
 >
   @if (icon(); as icon) {
-    <app-ui-icon [name]="icon" class="h-4 w-4 shrink-0 text-gray-500" [strokeWidth]="2" />
+    <app-ui-icon
+      [name]="icon"
+      class="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400"
+      [strokeWidth]="2"
+    />
   }
-  <span class="flex-1 truncate" [class.text-gray-400]="!selected()">{{
-    selected()?.label ?? placeholderText()
-  }}</span>
+  <span
+    class="flex-1 truncate"
+    [class.text-gray-400]="!selected()"
+    [class.dark:text-gray-500]="!selected()"
+    >{{ selected()?.label ?? placeholderText() }}</span
+  >
   <app-ui-icon
     name="chevronDown"
-    class="h-3.5 w-3.5 shrink-0 text-gray-500 transition-transform {{
+    class="h-3.5 w-3.5 shrink-0 text-gray-500 transition-transform dark:text-gray-400 {{
       isOpen() ? 'rotate-180' : ''
     }}"
     [strokeWidth]="2.2"
@@ -61,11 +68,11 @@
         (mouseenter)="hover(i)"
         class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition-colors {{
           option.disabled
-            ? 'cursor-not-allowed text-gray-300'
+            ? 'cursor-not-allowed text-gray-300 dark:text-gray-600'
             : i === selectedIndex()
-              ? 'cursor-pointer font-bold text-primary'
-              : 'cursor-pointer font-medium text-gray-700'
-        }} {{ i === activeIndex() && !option.disabled ? 'bg-gray-900/6' : '' }}"
+              ? 'cursor-pointer font-bold text-primary dark:text-blue-400'
+              : 'cursor-pointer font-medium text-gray-700 dark:text-gray-200'
+        }} {{ i === activeIndex() && !option.disabled ? 'bg-gray-900/6 dark:bg-white/8' : '' }}"
       >
         <span class="flex-1 truncate">{{ option.label }}</span>
         @if (i === selectedIndex()) {

@@ -2,23 +2,23 @@
   <button
     type="button"
     (click)="shiftMonth(-1)"
-    class="flex h-8 w-8 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-white/60"
+    class="flex h-8 w-8 items-center justify-center rounded-xl text-gray-600 dark:text-gray-300 transition-colors hover:bg-white/60 dark:bg-white/8"
     [attr.aria-label]="'monthGrid.previousMonth' | translate"
   >
     <app-ui-icon name="chevronLeft" class="h-4 w-4" [strokeWidth]="2" />
   </button>
-  <p class="text-sm font-extrabold text-gray-900">{{ monthLabel() }}</p>
+  <p class="text-sm font-extrabold text-gray-900 dark:text-gray-100">{{ monthLabel() }}</p>
   <button
     type="button"
     (click)="shiftMonth(1)"
-    class="flex h-8 w-8 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-white/60"
+    class="flex h-8 w-8 items-center justify-center rounded-xl text-gray-600 dark:text-gray-300 transition-colors hover:bg-white/60 dark:bg-white/8"
     [attr.aria-label]="'monthGrid.nextMonth' | translate"
   >
     <app-ui-icon name="chevronRight" class="h-4 w-4" [strokeWidth]="2" />
   </button>
 </div>
 
-<div class="mb-1.5 grid grid-cols-7 text-center text-[11px] font-bold tracking-wide text-gray-500">
+<div class="mb-1.5 grid grid-cols-7 text-center text-[11px] font-bold tracking-wide text-gray-500 dark:text-gray-400">
   @for (weekday of weekdays(); track weekday.value) {
     <span>{{ weekday.short }}</span>
   }
@@ -40,7 +40,7 @@
         [attr.aria-current]="day.isToday ? 'date' : null"
         class="mx-auto flex h-9 w-9 items-center justify-center rounded-full text-[13px] font-semibold transition-colors {{
           day.disabled
-            ? 'cursor-not-allowed text-gray-300'
+            ? 'cursor-not-allowed text-gray-300 dark:text-gray-600'
             : day.edge
               ? 'bg-primary font-bold text-white'
               : day.inRange
@@ -48,8 +48,8 @@
                 : day.isToday
                   ? 'font-extrabold text-primary'
                   : day.inCurrentMonth
-                    ? 'text-gray-700 hover:bg-white/70'
-                    : 'text-gray-300 hover:bg-white/40'
+                    ? 'text-gray-700 dark:text-gray-200 hover:bg-white/70 dark:bg-white/8'
+                    : 'text-gray-300 dark:text-gray-600 hover:bg-white/40 dark:bg-white/5'
         }}"
       >
         {{ day.dayNumber }}

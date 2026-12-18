@@ -14,13 +14,17 @@
     } @else {
       <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         @for (specialty of specialties.specialties(); track specialty.id) {
-          <div class="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-3.5">
+          <div
+            class="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-3.5 dark:border dark:border-white/6 dark:bg-white/4"
+          >
             <span
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-blue-500/15 dark:text-blue-400"
             >
               <app-ui-icon name="tag" class="h-5 w-5" />
             </span>
-            <p class="truncate text-[15px] font-bold text-gray-900">{{ specialty.name }}</p>
+            <p class="truncate text-[15px] font-bold text-gray-900 dark:text-gray-100">
+              {{ specialty.name }}
+            </p>
           </div>
         } @empty {
           <app-empty-state
@@ -35,7 +39,7 @@
   </section>
 
   <section class="glass-panel self-start rounded-3xl p-6">
-    <h2 class="mb-4 text-lg font-extrabold text-gray-900">
+    <h2 class="mb-4 text-lg font-extrabold text-gray-900 dark:text-gray-100">
       {{ 'specialties.form.title' | translate }}
     </h2>
     <form (ngSubmit)="create()" class="space-y-3">

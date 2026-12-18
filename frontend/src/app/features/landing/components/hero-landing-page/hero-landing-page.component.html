@@ -1,16 +1,20 @@
 <section class="relative isolate pt-16 pb-12 sm:pt-24">
-  <div class="landing-blob -left-32 -top-24 -z-10 h-96 w-96 bg-primary/40"></div>
-  <div class="landing-blob -right-24 top-40 -z-10 h-112 w-md bg-secondary/40"></div>
+  <div class="landing-blob -left-32 -top-24 -z-10 h-96 w-96 bg-primary/40 dark:bg-primary/20"></div>
+  <div
+    class="landing-blob -right-24 top-40 -z-10 h-112 w-md bg-secondary/40 dark:bg-secondary/15"
+  ></div>
 
   <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10">
     <div class="text-center lg:text-left">
       <p
         appReveal
-        class="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-1.5 text-sm font-semibold text-primary shadow-sm"
+        class="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-1.5 text-sm font-semibold text-primary shadow-sm dark:border-white/10 dark:bg-white/6 dark:text-blue-400"
       >
         <span class="h-2 w-2 rounded-full bg-secondary"></span>
-        <span class="font-brand font-semibold tracking-tight text-gray-900">Pulso</span>
-        <span aria-hidden="true" class="text-primary/40">·</span>
+        <span class="font-brand font-semibold tracking-tight text-gray-900 dark:text-gray-100"
+          >Pulso</span
+        >
+        <span aria-hidden="true" class="text-primary/40 dark:text-gray-500">·</span>
         {{ 'landing.hero.badge' | translate }}
       </p>
       <h1
@@ -20,7 +24,7 @@
         {{ 'landing.hero.titlePrefix' | translate }}
         <span class="landing-text-gradient">{{ 'landing.hero.titleHighlight' | translate }}</span>
       </h1>
-      <p appReveal class="mx-auto mt-6 max-w-2xl text-lg text-gray-600 lg:mx-0">
+      <p appReveal class="mx-auto mt-6 max-w-2xl text-lg text-gray-600 lg:mx-0 dark:text-gray-400">
         {{ 'landing.hero.subtitle' | translate }}
       </p>
       <div appReveal class="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
@@ -40,20 +44,20 @@
       </div>
 
       <div
-        class="landing-float absolute -bottom-6 left-2 hidden items-center gap-3 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-xl backdrop-blur sm:flex lg:-left-8"
+        class="landing-float absolute -bottom-6 left-2 hidden items-center gap-3 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-xl backdrop-blur sm:flex lg:-left-8 dark:border-white/12 dark:bg-[#1e232d]/90 dark:shadow-black/50"
         style="animation-delay: -3s"
         aria-hidden="true"
       >
         <span
-          class="flex h-9 w-9 items-center justify-center rounded-full bg-secondary/15 text-secondary"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-secondary/15 text-secondary dark:bg-emerald-500/20 dark:text-emerald-400"
         >
           <app-ui-icon name="check" class="h-5 w-5" />
         </span>
         <span class="text-left">
-          <span class="block text-sm font-bold">{{
+          <span class="block text-sm font-bold text-gray-900 dark:text-gray-100">{{
             'landing.hero.floatingCardTitle' | translate
           }}</span>
-          <span class="block text-xs text-gray-500">{{
+          <span class="block text-xs text-gray-500 dark:text-gray-400">{{
             'landing.hero.floatingCardSubtitle' | translate
           }}</span>
         </span>

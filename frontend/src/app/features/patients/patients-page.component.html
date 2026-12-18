@@ -37,7 +37,7 @@
         (ngModelChange)="patients.setSearch($event)"
       />
     </div>
-    <label class="flex cursor-pointer items-center gap-2 text-sm font-semibold text-gray-600">
+    <label class="flex cursor-pointer items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300">
       <input
         type="checkbox"
         class="h-4 w-4 accent-primary"
@@ -96,16 +96,16 @@
                     >{{ patient.name | initials }}</span
                   >
                   <div class="min-w-0">
-                    <p class="font-bold wrap-break-word text-gray-900">{{ patient.name }}</p>
-                    <p class="text-xs text-gray-500 md:hidden">
+                    <p class="font-bold wrap-break-word text-gray-900 dark:text-gray-100">{{ patient.name }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 md:hidden">
                       {{ 'document.label.' + country() | translate }}
                       {{ (patient.document | documentFormat: country()) || '—' }}
                     </p>
                     @if (patient.email) {
-                      <p class="text-xs break-all text-gray-500">{{ patient.email }}</p>
+                      <p class="text-xs break-all text-gray-500 dark:text-gray-400">{{ patient.email }}</p>
                     }
                     @if (!patient.active) {
-                      <p class="text-xs font-bold text-gray-500 sm:hidden">
+                      <p class="text-xs font-bold text-gray-500 dark:text-gray-400 sm:hidden">
                         {{ 'patients.status.inactive' | translate }}
                       </p>
                     }
@@ -124,7 +124,7 @@
                   [class]="
                     patient.active
                       ? 'bg-secondary/10 text-secondary'
-                      : 'bg-gray-900/6 text-gray-500'
+                      : 'bg-gray-900/6 text-gray-500 dark:text-gray-400'
                   "
                 >
                   {{

@@ -17,11 +17,13 @@
           @if (dashboard.isWeekLoading()) {
             <app-skeleton heightClass="mb-1 h-7 w-10" />
           } @else {
-            <p class="text-[28px] font-extrabold leading-none text-gray-900">
+            <p class="text-[28px] font-extrabold leading-none text-gray-900 dark:text-gray-100">
               {{ kpi.value ?? '—' }}
             </p>
           }
-          <p class="mt-1 text-sm font-semibold text-gray-500">{{ kpi.label }}</p>
+          <p class="mt-1 text-sm font-semibold text-gray-500 dark:text-gray-400">
+            {{ kpi.label }}
+          </p>
         </div>
       </div>
     }
@@ -31,10 +33,10 @@
     <section class="glass-panel flex min-w-0 min-h-72 flex-col rounded-3xl p-6">
       <div class="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold text-gray-900">
+          <h2 class="text-xl font-extrabold text-gray-900 dark:text-gray-100">
             {{ 'dashboard.todayAgenda.title' | translate }}
           </h2>
-          <p class="text-sm font-medium text-gray-500">
+          <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
             {{ 'dashboard.todayAgenda.subtitle' | translate }}
           </p>
         </div>
@@ -71,10 +73,10 @@
     <section class="glass-panel flex min-w-0 flex-col rounded-3xl p-6">
       <div class="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold text-gray-900">
+          <h2 class="text-xl font-extrabold text-gray-900 dark:text-gray-100">
             {{ 'dashboard.toConfirm.title' | translate }}
           </h2>
-          <p class="text-sm font-medium text-gray-500">
+          <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
             @if (dashboard.pendingCount(); as count) {
               {{ count }}
               {{
@@ -105,22 +107,28 @@
         <ul class="flex flex-1 flex-col gap-2.5">
           @for (item of dashboard.pendingToConfirm(); track item.appointment.id) {
             @let appointment = item.appointment;
-            <li class="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-3">
+            <li
+              class="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-3 dark:border dark:border-white/6 dark:bg-white/4"
+            >
               <button
                 type="button"
                 class="min-w-0 flex-1 cursor-pointer text-left"
                 (click)="dashboard.open(appointment)"
               >
-                <span class="block truncate text-[15px] font-bold text-gray-900">{{
-                  appointment.clientName
-                }}</span>
-                <span class="block truncate text-[13px] font-medium text-gray-500">
-                  {{ item.dayLabel }} · {{ appointment | timeRange }} · {{ appointment.doctorName }}
+                <span
+                  class="block truncate text-[15px] font-bold text-gray-900 dark:text-gray-100"
+                  >{{ appointment.clientName }}</span
+                >
+                <span
+                  class="block truncate text-[13px] font-medium text-gray-500 dark:text-gray-400"
+                >
+                  {{ item.dayLabel }} · {{ appointment | timeRange }} ·
+                  {{ appointment.doctorName }}
                 </span>
               </button>
               <button
                 type="button"
-                class="btn btn-icon btn-ghost text-primary"
+                class="btn btn-icon btn-ghost text-primary dark:text-blue-400"
                 [attr.aria-label]="
                   ('dashboard.toConfirm.confirmAriaPrefix' | translate) +
                   ' ' +
@@ -133,7 +141,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-icon btn-ghost text-gray-500"
+                class="btn btn-icon btn-ghost text-gray-500 dark:text-gray-400"
                 [attr.aria-label]="
                   ('dashboard.toConfirm.cancelAriaPrefix' | translate) +
                   ' ' +
@@ -160,10 +168,10 @@
 
   <section class="glass-panel mt-5 min-w-0 rounded-3xl p-6">
     <div class="mb-4">
-      <h2 class="text-xl font-extrabold text-gray-900">
+      <h2 class="text-xl font-extrabold text-gray-900 dark:text-gray-100">
         {{ 'dashboard.weekChart.title' | translate }}
       </h2>
-      <p class="text-sm font-medium text-gray-500">
+      <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
         {{ dashboard.weekTotal() }}
         {{
           (dashboard.weekTotal() === 1

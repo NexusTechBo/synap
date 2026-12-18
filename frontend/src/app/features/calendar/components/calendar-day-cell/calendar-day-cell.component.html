@@ -5,19 +5,19 @@
   [attr.aria-pressed]="selected()"
   class="flex h-12 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl text-center transition-all sm:h-16 xl:h-20 {{
     selected()
-      ? 'bg-white/90 shadow-[0_0_0_2px_var(--color-primary),0_10px_24px_-8px_rgb(0,86,179,0.3)]'
-      : 'bg-white/25 hover:-translate-y-px hover:bg-white/55'
+      ? 'bg-white/90 shadow-[0_0_0_2px_var(--color-primary),0_10px_24px_-8px_rgb(0,86,179,0.3)] dark:bg-blue-500/15 dark:shadow-[0_0_0_2px_var(--color-blue-400),0_10px_24px_-8px_rgb(59,130,246,0.35)]'
+      : 'bg-white/25 hover:-translate-y-px hover:bg-white/55 dark:bg-white/4 dark:hover:bg-white/10'
   }}"
 >
   <span
     class="text-[15.5px] {{
       selected()
-        ? 'font-extrabold text-primary'
+        ? 'font-extrabold text-primary dark:text-blue-400'
         : day().iso === today()
-          ? 'font-bold text-primary'
+          ? 'font-bold text-primary dark:text-blue-400'
           : day().inCurrentMonth
-            ? 'font-semibold text-gray-700'
-            : 'font-semibold text-gray-300'
+            ? 'font-semibold text-gray-700 dark:text-gray-200'
+            : 'font-semibold text-gray-300 dark:text-gray-600'
     }}"
   >
     {{ day().date.getDate() }}
@@ -30,7 +30,7 @@
   </div>
 
   @if (count()) {
-    <span class="hidden text-[11px] font-bold text-gray-500 sm:inline">
+    <span class="hidden text-[11px] font-bold text-gray-500 dark:text-gray-400 sm:inline">
       {{ count() }}
       {{
         (count() === 1 ? 'calendar.appointmentSingular' : 'calendar.appointmentPlural') | translate

@@ -10,20 +10,47 @@
     <app-ui-icon name="menu" class="h-5 w-5" [strokeWidth]="2" />
   </button>
   <div class="min-w-0">
-    <p class="truncate text-lg font-bold text-gray-900">{{ greeting() }}, {{ givenName() }}</p>
-    <p class="truncate text-sm font-medium text-gray-500 first-letter:uppercase">{{ today() }}</p>
+    <p class="truncate text-lg font-bold text-gray-900 dark:text-gray-100">
+      {{ greeting() }}, {{ givenName() }}
+    </p>
+    <p class="truncate text-sm font-medium text-gray-500 first-letter:uppercase dark:text-gray-400">
+      {{ today() }}
+    </p>
   </div>
 </div>
 
-<a
-  routerLink="/profile"
-  class="glass-panel flex shrink-0 items-center gap-3 rounded-2xl p-1.5 sm:pr-4 transition-colors hover:bg-white/70"
->
-  <div class="h-10 w-10 rounded-xl bg-primary text-center text-sm font-bold leading-10 text-white">
-    {{ avatarInitials() }}
-  </div>
-  <div class="hidden text-left sm:block">
-    <p class="text-sm font-bold leading-tight text-gray-900">{{ userName() }}</p>
-    <p class="text-xs font-medium text-gray-500">{{ roleLabel() }}</p>
-  </div>
-</a>
+<div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
+  <button
+    type="button"
+    (click)="themeService.toggle()"
+    [attr.aria-label]="
+      themeService.theme() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+    "
+    class="glass-panel flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl text-gray-600 transition-colors hover:bg-white/70 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
+  >
+    <app-ui-icon
+      [name]="themeService.theme() === 'dark' ? 'sun' : 'moon'"
+      class="h-5 w-5"
+      [strokeWidth]="2"
+    />
+  </button>
+
+  <a
+    routerLink="/profile"
+    class="glass-panel flex shrink-0 items-center gap-3 rounded-2xl p-1.5 transition-colors hover:bg-white/70 sm:pr-4 dark:hover:bg-white/8"
+  >
+    <div
+      class="h-10 w-10 rounded-xl bg-primary text-center text-sm leading-10 font-bold text-white"
+    >
+      {{ avatarInitials() }}
+    </div>
+    <div class="hidden text-left sm:block">
+      <p class="text-sm leading-tight font-bold text-gray-900 dark:text-gray-100">
+        {{ userName() }}
+      </p>
+      <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
+        {{ roleLabel() }}
+      </p>
+    </div>
+  </a>
+</div>

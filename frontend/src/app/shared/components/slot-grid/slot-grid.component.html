@@ -10,11 +10,11 @@
       @for (slot of slots(); track slot.startTime) {
         <button
           type="button"
-          class="cursor-pointer rounded-2xl py-2.5 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+          class="cursor-pointer rounded-2xl py-2.5 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-gray-100"
           [class]="
             selected()?.startTime === slot.startTime
               ? 'bg-primary text-white shadow-lg shadow-primary/30'
-              : 'bg-white/60 text-gray-700 hover:bg-white'
+              : 'bg-white/60 text-gray-700 hover:bg-white dark:bg-white/8 dark:text-gray-200 dark:hover:bg-white/14'
           "
           [attr.aria-pressed]="selected()?.startTime === slot.startTime"
           (click)="select.emit(slot)"

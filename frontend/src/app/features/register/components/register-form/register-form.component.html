@@ -2,15 +2,15 @@
 <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-8">
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="mb-6">
-      <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">
+      <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">
         {{ 'register.title' | translate }}
       </h1>
-      <p class="mt-1 text-sm font-medium text-gray-500">
+      <p class="mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">
         {{ 'register.subtitle' | translate }}
       </p>
     </div>
 
-    <p class="mb-3 text-xs font-bold uppercase tracking-wide text-gray-500">
+    <p class="mb-3 text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
       {{ 'register.sectionClinic' | translate }}
     </p>
     <div class="space-y-4">
@@ -68,12 +68,12 @@
             {{ 'regional.retrying' | translate }}
           </div>
         } @else {
-          <p class="text-xs font-medium text-gray-500">{{ 'common.loading' | translate }}</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">{{ 'common.loading' | translate }}</p>
         }
       </div>
     }
 
-    <p class="mb-3 mt-6 text-xs font-bold uppercase tracking-wide text-gray-500">
+    <p class="mb-3 mt-6 text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
       {{ 'register.sectionAdmin' | translate }}
     </p>
     <div class="space-y-4">
@@ -125,7 +125,7 @@
             spellcheck="false"
             [placeholder]="'register.adminUsernamePlaceholder' | translate"
           />
-          <span class="min-w-0 truncate text-sm font-semibold text-gray-500"
+          <span class="min-w-0 truncate text-sm font-semibold text-gray-500 dark:text-gray-400"
             >&#64;{{ suffix() || ('register.slugDefault' | translate) }}.com</span
           >
         </div>
@@ -197,7 +197,7 @@
 
     <div class="mt-6 flex items-center gap-3">
       <span class="h-px flex-1 bg-gray-900/10"></span>
-      <span class="text-xs font-medium text-gray-500">
+      <span class="text-xs font-medium text-gray-500 dark:text-gray-400">
         {{ 'register.alreadyHaveAccount' | translate }}
       </span>
       <span class="h-px flex-1 bg-gray-900/10"></span>

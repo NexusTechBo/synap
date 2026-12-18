@@ -10,8 +10,8 @@
         class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 px-3.5 py-3 text-left transition-all"
         [class]="
           selectedId() === doctor.id
-            ? 'border-primary bg-white shadow-md'
-            : 'border-transparent bg-white/50 hover:bg-white/80'
+            ? 'border-primary bg-white shadow-md dark:bg-white/12'
+            : 'border-transparent bg-white/50 hover:bg-white/80 dark:border-white/8 dark:bg-white/6 dark:hover:bg-white/10'
         "
         [attr.aria-pressed]="selectedId() === doctor.id"
         (click)="select.emit(doctor)"
@@ -22,14 +22,14 @@
           >{{ doctor.name | initials }}</span
         >
         <span class="min-w-0">
-          <span class="line-clamp-2 text-sm font-bold text-gray-900">{{ doctor.name }}</span>
-          <span class="block truncate text-xs font-medium text-gray-500">{{
+          <span class="line-clamp-2 text-sm font-bold text-gray-900 dark:text-gray-100">{{ doctor.name }}</span>
+          <span class="block truncate text-xs font-medium text-gray-500 dark:text-gray-400">{{
             doctor.specialtyName | specialtyLabel
           }}</span>
         </span>
       </button>
     } @empty {
-      <p class="col-span-full text-sm text-gray-500">{{ emptyMessage() }}</p>
+      <p class="col-span-full text-sm text-gray-500 dark:text-gray-400">{{ emptyMessage() }}</p>
     }
   }
 </div>

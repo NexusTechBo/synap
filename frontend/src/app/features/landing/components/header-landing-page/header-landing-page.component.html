@@ -1,4 +1,6 @@
-<header class="sticky shadow-2xl top-0 z-20 border-b border-gray-900/5 bg-primary backdrop-blur">
+<header
+  class="sticky top-0 z-20 border-b border-gray-900/5 bg-primary shadow-2xl backdrop-blur dark:border-white/8 dark:bg-[#181c23]/85"
+>
   <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a
       routerLink="/"
@@ -12,7 +14,7 @@
         <li>
           <a
             [href]="'#' + item.anchor"
-            class="rounded-sm text-white hover:text-gray-300 focus-visible:outline-white focus-visible:outline-offset-2"
+            class="rounded-sm text-white hover:text-gray-300 focus-visible:outline-white focus-visible:outline-offset-2 dark:text-gray-200 dark:hover:text-white"
           >
             {{ item.labelKey | translate }}
           </a>
@@ -21,6 +23,20 @@
     </ul>
 
     <div class="flex items-center gap-2">
+      <button
+        type="button"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'"
+        [title]="theme.theme() === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'"
+        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-white/90 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-white focus-visible:outline-offset-2 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
+      >
+        <app-ui-icon
+          [name]="theme.theme() === 'dark' ? 'sun' : 'moon'"
+          class="h-4.5 w-4.5"
+          [strokeWidth]="2"
+        />
+      </button>
+
       @switch (authState()) {
         @case ('pending') {
           <span class="invisible block h-8 w-55" aria-hidden="true"></span>
@@ -28,7 +44,7 @@
         @case ('loggedIn') {
           <a
             [routerLink]="homeUrl"
-            class="btn btn-primary btn-sm hover:text-gray-300 text-white focus-visible:outline-white focus-visible:outline-offset-2"
+            class="btn btn-primary btn-sm text-white hover:text-gray-300 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             {{ 'landing.nav.goToDashboard' | translate }}
           </a>
@@ -36,13 +52,13 @@
         @default {
           <a
             routerLink="/login"
-            class="btn btn-ghost bg-blue-500 btn-sm hover:text-gray-300 text-white focus-visible:outline-white focus-visible:outline-offset-2"
+            class="btn btn-ghost btn-sm bg-blue-500 text-white hover:text-gray-300 focus-visible:outline-white focus-visible:outline-offset-2 dark:bg-white/10 dark:hover:bg-white/15"
           >
             {{ 'landing.nav.login' | translate }}
           </a>
           <a
             routerLink="/register"
-            class="btn btn-primary btn-sm hover:text-gray-300 text-white focus-visible:outline-white focus-visible:outline-offset-2"
+            class="btn btn-primary btn-sm text-white hover:text-gray-300 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             {{ 'landing.nav.register' | translate }}
           </a>

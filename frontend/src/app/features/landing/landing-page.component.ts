@@ -23,7 +23,10 @@ import { StepsLandingPageComponent } from './components/steps-landing-page/steps
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.css',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'block min-h-screen overflow-x-clip bg-neutral text-gray-900' },
+  host: {
+    class:
+      'block min-h-screen overflow-x-clip bg-neutral text-gray-900 dark:bg-[#14181e] dark:text-gray-100',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LandingPageComponent {}

@@ -12,13 +12,13 @@
       <app-date-picker class="block" id="ex-date" [min]="minDate()" formControlName="date" />
     </app-form-field>
 
-    <label class="flex cursor-pointer items-center gap-3 rounded-2xl bg-white/50 px-4 py-3">
+    <label class="flex cursor-pointer items-center gap-3 rounded-2xl bg-white/50 dark:bg-white/6 px-4 py-3">
       <input type="checkbox" class="h-4 w-4 accent-primary" formControlName="isFullDayBlock" />
       <span>
-        <span class="block text-sm font-bold text-gray-900">{{
+        <span class="block text-sm font-bold text-gray-900 dark:text-gray-100">{{
           'availability.exceptionDialog.fullDayTitle' | translate
         }}</span>
-        <span class="block text-xs text-gray-500">
+        <span class="block text-xs text-gray-500 dark:text-gray-400">
           {{ 'availability.exceptionDialog.fullDayHint' | translate }}
         </span>
       </span>
@@ -55,7 +55,7 @@
       />
     </app-form-field>
 
-    <p class="text-xs text-gray-500">
+    <p class="text-xs text-gray-500 dark:text-gray-400">
       {{ 'availability.exceptionDialog.activeAppointmentsNotice' | translate }}
     </p>
 

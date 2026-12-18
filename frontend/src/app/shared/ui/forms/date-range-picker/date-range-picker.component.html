@@ -6,18 +6,18 @@
   [attr.aria-expanded]="isOpen()"
   [attr.aria-label]="('dateRangePicker.ariaLabel' | translate) + ' ' + label()"
   aria-haspopup="dialog"
-  class="group inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-gray-900/5 py-1 pl-2.5 pr-2 text-[15px] font-bold text-gray-600 transition-colors hover:bg-gray-900/8 hover:text-gray-900"
+  class="group inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-gray-900/5 dark:bg-white/6 py-1 pl-2.5 pr-2 text-[15px] font-bold text-gray-600 dark:text-gray-300 transition-colors hover:bg-gray-900/8 dark:hover:bg-white/10 hover:text-gray-900 dark:text-gray-100"
   (click)="isOpen() ? close() : open()"
 >
   <app-ui-icon
     name="calendar"
-    class="h-4 w-4 text-gray-500 group-hover:text-gray-700"
+    class="h-4 w-4 text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:text-gray-200"
     [strokeWidth]="2"
   />
   <span>{{ label() }}</span>
   <app-ui-icon
     name="chevronDown"
-    class="h-3.5 w-3.5 text-gray-500 transition-transform"
+    class="h-3.5 w-3.5 text-gray-500 dark:text-gray-400 transition-transform"
     [class.rotate-180]="isOpen()"
     [strokeWidth]="2.2"
   />
@@ -54,7 +54,7 @@
         <button
           type="button"
           (click)="commit(preset.range())"
-          class="glass-panel rounded-xl px-3 py-1.5 text-xs font-bold text-gray-700 transition-colors hover:bg-white/70"
+          class="glass-panel rounded-xl px-3 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors hover:bg-white/70 dark:bg-white/8"
         >
           {{ preset.labelKey | translate }}
         </button>

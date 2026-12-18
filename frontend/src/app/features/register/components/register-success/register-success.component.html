@@ -10,18 +10,18 @@
     #heading
     id="register-success-title"
     tabindex="-1"
-    class="text-2xl font-extrabold tracking-tight text-gray-900 outline-none"
+    class="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100 outline-none"
   >
     {{ 'register.successTitle' | translate }}
   </h1>
-  <p class="mt-2 text-sm font-medium text-gray-600">
+  <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">
     {{ 'register.successSentTo' | translate }}
-    <strong class="break-all text-gray-900">{{ email() }}</strong>
+    <strong class="break-all text-gray-900 dark:text-gray-100">{{ email() }}</strong>
     {{ 'register.successSentToSuffix' | translate }}
   </p>
 
   <div class="mt-6">
-    <p class="mb-2 text-xs font-medium text-gray-500">
+    <p class="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">
       {{ 'register.successSpamHelp' | translate }}
     </p>
     <app-resend-activation [email]="email()" startCooldown />

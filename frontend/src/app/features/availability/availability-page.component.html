@@ -16,7 +16,7 @@
 
 <div class="space-y-5">
   <section class="glass-panel rounded-3xl p-6">
-    <h2 class="mb-4 text-xl font-extrabold text-gray-900">
+    <h2 class="mb-4 text-xl font-extrabold text-gray-900 dark:text-gray-100">
       {{ 'availability.weeklySchedule' | translate }}
     </h2>
     @if (availability.isWeekLoading()) {
@@ -26,12 +26,16 @@
     } @else {
       <div class="grid gap-3 md:grid-cols-4 xl:grid-cols-7">
         @for (day of availability.week(); track day.value) {
-          <div class="flex min-h-36 flex-col rounded-2xl bg-white/40 p-3">
-            <p class="mb-2.5 text-sm font-extrabold text-gray-800">{{ day.label }}</p>
+          <div
+            class="flex min-h-36 flex-col rounded-2xl bg-white/40 p-3 dark:border dark:border-white/6 dark:bg-white/3"
+          >
+            <p class="mb-2.5 text-sm font-extrabold text-gray-800 dark:text-gray-200">
+              {{ day.label }}
+            </p>
             <div class="flex flex-1 flex-col gap-2">
               @for (block of day.blocks; track block.id) {
                 <div
-                  class="group flex items-start gap-1.5 rounded-xl bg-primary/10 py-2 pl-3 pr-1.5 text-primary"
+                  class="group flex items-start gap-1.5 rounded-xl bg-primary/10 py-2 pl-3 pr-1.5 text-primary dark:bg-blue-500/15 dark:text-blue-400"
                 >
                   <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold">{{ block | timeRange }}</p>
@@ -44,7 +48,7 @@
                   <button
                     [id]="'availability-remove-' + block.id"
                     type="button"
-                    class="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-white/80 text-gray-500 opacity-60 hover:text-red-600 hover:opacity-100 group-hover:opacity-100"
+                    class="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-white/80 text-gray-500 opacity-60 hover:text-red-600 hover:opacity-100 group-hover:opacity-100 dark:bg-white/10 dark:text-gray-300 dark:hover:text-red-400"
                     (click)="removeAvailability(block, day)"
                     [attr.aria-label]="
                       ('availability.removeScheduleAriaPrefix' | translate) +
@@ -59,7 +63,7 @@
                 </div>
               } @empty {
                 <p
-                  class="flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-gray-900/10 py-4 text-xs font-semibold text-gray-500"
+                  class="flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-gray-900/10 py-4 text-xs font-semibold text-gray-500 dark:border-white/10 dark:text-gray-400"
                 >
                   {{ 'availability.notAvailable' | translate }}
                 </p>
@@ -73,10 +77,10 @@
 
   <div class="grid gap-5 xl:grid-cols-2">
     <section class="glass-panel rounded-3xl p-6">
-      <h2 class="mb-1 text-xl font-extrabold text-gray-900">
+      <h2 class="mb-1 text-xl font-extrabold text-gray-900 dark:text-gray-100">
         {{ 'availability.upcomingBlocks' | translate }}
       </h2>
-      <p class="mb-4 text-sm font-medium text-gray-500">
+      <p class="mb-4 text-sm font-medium text-gray-500 dark:text-gray-400">
         {{ 'availability.upcomingBlocksSubtitle' | translate }}
       </p>
       @if (availability.exceptionsError(); as message) {
@@ -84,22 +88,26 @@
       } @else {
         <div class="space-y-2">
           @for (exception of availability.exceptions(); track exception.id) {
-            <div class="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-3">
+            <div
+              class="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-3 dark:border dark:border-white/6 dark:bg-white/4"
+            >
               <span
                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tertiary/10 text-tertiary"
               >
                 <app-ui-icon name="block" class="h-5 w-5" />
               </span>
               <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-bold text-gray-900">
+                <p class="truncate text-sm font-bold text-gray-900 dark:text-gray-100">
                   {{ exception.date | longDate }}
                 </p>
-                <p class="truncate text-xs text-gray-500">
+                <p class="truncate text-xs text-gray-500 dark:text-gray-400">
                   {{
                     exception.isFullDayBlock
                       ? ('availability.fullDay' | translate)
-                      : ({ startTime: exception.startTime!, endTime: exception.endTime! }
-                        | timeRange)
+                      : ({
+                          startTime: exception.startTime!,
+                          endTime: exception.endTime!,
+                        } | timeRange)
                   }}
                   @if (exception.reason) {
                     · {{ exception.reason }}
@@ -109,7 +117,7 @@
               <button
                 [id]="'exception-remove-' + exception.id"
                 type="button"
-                class="btn-icon hover:text-red-600!"
+                class="btn-icon hover:text-red-600! dark:hover:text-red-400!"
                 (click)="removeException(exception)"
                 [attr.aria-label]="
                   ('availability.removeBlockAriaPrefix' | translate) +
@@ -118,8 +126,10 @@
                   (exception.isFullDayBlock
                     ? ''
                     : ' ' +
-                      ({ startTime: exception.startTime!, endTime: exception.endTime! }
-                        | timeRange))
+                      ({
+                        startTime: exception.startTime!,
+                        endTime: exception.endTime!,
+                      } | timeRange))
                 "
               >
                 <app-ui-icon name="trash" class="h-4 w-4" />
@@ -141,10 +151,10 @@
     <section class="glass-panel rounded-3xl p-6">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 class="mb-1 text-xl font-extrabold text-gray-900">
+          <h2 class="mb-1 text-xl font-extrabold text-gray-900 dark:text-gray-100">
             {{ 'availability.previewTitle' | translate }}
           </h2>
-          <p class="text-sm font-medium text-gray-500">
+          <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
             {{ 'availability.previewSubtitle' | translate }}
           </p>
         </div>
@@ -165,9 +175,10 @@
       } @else {
         <div class="flex flex-wrap gap-2">
           @for (slot of availability.previewSlots(); track slot) {
-            <span class="rounded-xl bg-white/70 px-3 py-1.5 text-sm font-bold text-gray-700">{{
-              slot
-            }}</span>
+            <span
+              class="rounded-xl bg-white/70 px-3 py-1.5 text-sm font-bold text-gray-700 dark:border dark:border-white/8 dark:bg-white/6 dark:text-gray-200"
+              >{{ slot }}</span
+            >
           } @empty {
             <app-empty-state
               class="w-full"

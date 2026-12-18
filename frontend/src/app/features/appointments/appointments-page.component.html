@@ -40,14 +40,26 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th class="max-sm:px-2">{{ 'appointments.table.date' | translate }}</th>
-            <th class="hidden 2xl:table-cell">{{ 'appointments.table.time' | translate }}</th>
-            <th class="max-sm:px-2">{{ 'appointments.table.patient' | translate }}</th>
+            <th class="max-sm:px-2">
+              {{ 'appointments.table.date' | translate }}
+            </th>
+            <th class="hidden 2xl:table-cell">
+              {{ 'appointments.table.time' | translate }}
+            </th>
+            <th class="max-sm:px-2">
+              {{ 'appointments.table.patient' | translate }}
+            </th>
             @if (showDoctor) {
-              <th class="hidden lg:table-cell">{{ 'appointments.table.doctor' | translate }}</th>
+              <th class="hidden lg:table-cell">
+                {{ 'appointments.table.doctor' | translate }}
+              </th>
             }
-            <th class="hidden xl:table-cell">{{ 'appointments.table.status' | translate }}</th>
-            <th class="text-right max-sm:px-2">{{ 'appointments.table.actions' | translate }}</th>
+            <th class="hidden xl:table-cell">
+              {{ 'appointments.table.status' | translate }}
+            </th>
+            <th class="text-right max-sm:px-2">
+              {{ 'appointments.table.actions' | translate }}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -57,7 +69,7 @@
                 <button
                   type="button"
                   [id]="'appointment-' + row.id"
-                  class="inline-flex cursor-pointer items-center whitespace-nowrap rounded-lg font-bold text-gray-900 hover:text-primary"
+                  class="inline-flex cursor-pointer items-center whitespace-nowrap rounded-lg font-bold text-gray-900 hover:text-primary dark:text-gray-100 dark:hover:text-blue-400"
                   [attr.aria-label]="
                     row.dayLabel + ' ' + row.timeLabel + ', cita de ' + row.patientName
                   "
@@ -65,13 +77,22 @@
                 >
                   {{ row.dayLabel }}
                 </button>
-                <p class="text-xs text-gray-500 2xl:hidden">{{ row.timeLabel }}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 2xl:hidden">
+                  {{ row.timeLabel }}
+                </p>
               </td>
-              <td class="hidden whitespace-nowrap 2xl:table-cell">{{ row.timeLabel }}</td>
+              <td class="hidden whitespace-nowrap dark:text-gray-200 2xl:table-cell">
+                {{ row.timeLabel }}
+              </td>
               <td class="w-full max-w-0 max-sm:px-2">
-                <p class="font-bold wrap-break-word text-gray-900">{{ row.patientName }}</p>
+                <p class="font-bold wrap-break-word text-gray-900 dark:text-gray-100">
+                  {{ row.patientName }}
+                </p>
                 @if (row.patientEmail) {
-                  <p class="truncate text-xs text-gray-500" [title]="row.patientEmail">
+                  <p
+                    class="truncate text-xs text-gray-500 dark:text-gray-400"
+                    [title]="row.patientEmail"
+                  >
                     {{ row.patientEmail }}
                   </p>
                 }
@@ -79,15 +100,19 @@
               </td>
               @if (showDoctor) {
                 <td class="hidden whitespace-nowrap lg:table-cell">
-                  <p class="font-semibold text-gray-800">{{ row.doctorName }}</p>
-                  <p class="text-xs text-gray-500">{{ row.doctorSpecialty | specialtyLabel }}</p>
+                  <p class="font-semibold text-gray-800 dark:text-gray-200">
+                    {{ row.doctorName }}
+                  </p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    {{ row.doctorSpecialty | specialtyLabel }}
+                  </p>
                 </td>
               }
               <td class="hidden xl:table-cell">
                 <app-status-badge [status]="row.status" />
                 @if (row.status === 'CANCELLED' && row.cancellationReason) {
                   <p
-                    class="mt-1 flex max-w-28 items-center gap-1 text-xs text-gray-400"
+                    class="mt-1 flex max-w-28 items-center gap-1 text-xs text-gray-400 dark:text-gray-500"
                     [title]="row.cancellationReason"
                   >
                     <app-ui-icon name="chat" class="h-3.5 w-3.5 shrink-0" />
@@ -100,7 +125,7 @@
                   @if (row.canConfirm) {
                     <button
                       type="button"
-                      class="btn btn-sm bg-primary/10 text-primary hover:bg-primary/20 max-2xl:h-9 max-2xl:w-9 max-2xl:px-0"
+                      class="btn btn-sm bg-primary/10 text-primary hover:bg-primary/20 dark:bg-blue-500/15 dark:text-blue-400 dark:hover:bg-blue-500/25 max-2xl:h-9 max-2xl:w-9 max-2xl:px-0"
                       [attr.title]="'appointments.actions.confirm' | translate"
                       [attr.aria-label]="
                         'Confirmar cita de ' +
