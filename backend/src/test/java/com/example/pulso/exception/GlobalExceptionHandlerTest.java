@@ -86,20 +86,17 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void shouldResolveGuestConflictMessage() {
-        var ex = BusinessException.withDetails(
-                Map.of("startTime", LocalDateTime.of(2026, 11, 15, 14, 30)),
-                MessageKeys.APPOINTMENT_PATIENT_HAS_ACTIVE_GUEST,
-                "15/11/2026",
-                "14:30"
-        );
+        var ex = new BusinessException(MessageKeys.APPOINTMENT_PATIENT_HAS_ACTIVE_GUEST);
 
         var body = handler.handleApi(ex, request).getBody();
 
         assertThat(body).isNotNull();
         assertThat(body.message())
-                .isEqualTo("Ya tienes una cita con este doctor el 15/11/2026 a las 14:30."
+                .isEqualTo("Ya tienes una cita con este doctor."
                         + " Comunícate con el espacio de trabajo para reprogramarla.");
-        assertThat(body.details()).containsOnlyKeys("startTime");
+        assertThat(body.details()).isNull();
+
+
     }
 
     @Test

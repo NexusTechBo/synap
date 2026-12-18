@@ -59,4 +59,7 @@ public interface AppointmentService {
     );
 
     Map<String, List<AppointmentSummaryItem>> getCalendar(int month, int year, Long doctorId, Long patientId);
+
+    void verifyGuestSlotBookable(Long doctorId, LocalDateTime startTime);
+
 }
