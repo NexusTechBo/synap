@@ -230,8 +230,13 @@ export class GuestBookingService {
 
   bookAnother(): void {
     this._result.set(null);
+    this._patient.set(null);
+    this._specialtyId.set(null);
     this._selectedDoctor.set(null);
+    this._selectedSlot.set(null);
     this._selectedDate.set(this.today());
+    this._rateLimitMessage.set(null);
+    this.cooldown.reset();
     this.goTo('doctor');
   }
 
@@ -246,7 +251,11 @@ export class GuestBookingService {
     this.cooldown.reset();
     this._error.set(null);
     this.guestApi
-      .book({ doctorId: doctor.id, startTime: toLocalDateTime(date, slot.startTime), patient })
+      .book({
+        doctorId: doctor.id,
+        startTime: toLocalDateTime(date, slot.startTime),
+        patient,
+      })
       .pipe(
         tap((result) => {
           this._result.set(result);
